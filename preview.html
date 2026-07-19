@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Preview | Rotaract District 3206</title>
+<link rel="icon" href="https://res.cloudinary.com/eeui4hil/image/upload/v1784396567/LOGO_SET_-_PRIMARY_COLOR_b1bib7.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700;800;900&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+:root{
+--royal:#1a3a8c;--royal-d:#0d2463;--royal-m:#1e4db7;--royal-l:#2563eb;--royal-xl:#3b82f6;
+--b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b400:#60a5fa;--b500:#3b82f6;
+--g50:#f0fdf4;--g100:#dcfce7;--g200:#bbf7d0;--g300:#86efac;--g400:#4ade80;
+--g500:#22c55e;--g600:#16a34a;--g700:#15803d;--g800:#166534;
+--w:#ffffff;--f50:#f9fafb;--f100:#f3f4f6;--f200:#e5e7eb;--f300:#d1d5db;
+--f400:#9ca3af;--f500:#6b7280;--f600:#4b5563;--f700:#374151;--f800:#1f2937;--f900:#111827;
+--red:#ef4444;--red-d:#dc2626;--amber:#f59e0b;
+--gold:#d4af37;--gold-l:#f0d060;
+--sh-sm:0 1px 2px rgba(0,0,0,.05);--sh-md:0 4px 6px -1px rgba(0,0,0,.07);
+--sh-lg:0 10px 15px -3px rgba(0,0,0,.07);--sh-xl:0 20px 25px -5px rgba(0,0,0,.07);
+--sh-2xl:0 25px 50px -12px rgba(0,0,0,.18);
+--sh-blue:0 8px 32px rgba(26,58,140,.12);--sh-green:0 8px 32px rgba(22,163,74,.1);
+--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-2xl:32px;--r-full:9999px;
+--tr:all .25s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--f50);color:var(--f800);line-height:1.6;min-height:100vh}
+a{text-decoration:none;color:inherit}img{max-width:100%;height:auto}
+button{cursor:pointer;border:none;outline:none;font-family:inherit}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--b50)}
+::-webkit-scrollbar-thumb{background:var(--b300);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--royal)}
+::selection{background:var(--royal);color:var(--w)}
+
+/* BG */
+.bg-base{position:fixed;inset:0;z-index:-2;background:var(--f50)}
+.bg-top{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--royal),var(--royal-l),var(--g500),var(--g400));z-index:9999}
+
+/* LOGO */
+.logo-bar{background:var(--w);border-bottom:2px solid var(--b100);box-shadow:var(--sh-md);position:sticky;top:0;z-index:1000}
+.logo-bar-c{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;padding:10px 20px}
+.logo-bar img{height:52px;width:auto;object-fit:contain}
+
+/* ORG */
+.org-bar{background:linear-gradient(135deg,var(--royal-d),var(--royal) 40%,var(--royal-m));color:var(--w);text-align:center;padding:18px 20px 14px;position:relative;overflow:hidden}
+.org-bar::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(255,255,255,.06)'/%3E%3C/svg%3E") repeat;pointer-events:none}
+.org-bar h1{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;position:relative}
+.org-bar h2{font-size:.82rem;font-weight:500;letter-spacing:2px;opacity:.9;margin-top:2px;position:relative}
+.org-bar .rgn{font-size:.75rem;letter-spacing:4px;opacity:.7;margin-top:2px;position:relative}
+
+/* TOOLBAR */
+.toolbar{background:var(--w);border-bottom:1px solid var(--b100);position:sticky;top:67px;z-index:999;box-shadow:var(--sh-sm)}
+.tb-c{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:12px;flex-wrap:wrap}
+.tb-l{display:flex;align-items:center;gap:10px;min-width:0}
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--royal);font-weight:600;font-size:.84rem;padding:8px 16px;border-radius:var(--r-full);background:var(--b50);border:2px solid var(--b100);transition:var(--tr)}
+.back-btn:hover{background:var(--royal);color:var(--w);border-color:var(--royal)}
+.ev-nm{font-size:.98rem;font-weight:700;color:var(--f900);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:300px}
+.tb-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--r-full);font-size:.82rem;font-weight:600;transition:var(--tr);white-space:nowrap}
+.btn-blue{background:var(--royal);color:var(--w);box-shadow:0 2px 8px rgba(26,58,140,.18)}
+.btn-blue:hover{background:var(--royal-d);transform:translateY(-1px)}
+.btn-outline{background:var(--w);color:var(--royal);border:2px solid var(--b200)}
+.btn-outline:hover{border-color:var(--royal);background:var(--b50)}
+.btn-green{background:var(--g600);color:var(--w);box-shadow:0 2px 8px rgba(22,163,74,.18)}
+.btn-green:hover{background:var(--g700);transform:translateY(-1px)}
+.btn-sm{padding:7px 14px;font-size:.76rem}
+
+/* PAGE CONTROLS */
+.pg-ctrl{max-width:1200px;margin:20px auto 0;padding:0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.pg-dots{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pd{width:8px;height:8px;border-radius:50%;background:var(--b200);cursor:pointer;transition:var(--tr)}
+.pd.on{background:var(--royal);width:24px;border-radius:4px}
+.pd:hover{background:var(--royal-l)}
+.pg-info{font-size:.76rem;color:var(--f500);font-weight:500}
+.pg-r{display:flex;align-items:center;gap:10px}
+.pg-arrows{display:flex;gap:5px}
+.pg-arrows button{width:32px;height:32px;border-radius:50%;background:var(--w);color:var(--royal);border:2px solid var(--b100);display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:var(--tr)}
+.pg-arrows button:hover:not(:disabled){background:var(--royal);color:var(--w);border-color:var(--royal)}
+.pg-arrows button:disabled{opacity:.35;cursor:not-allowed}
+
+/* PAGES WRAPPER */
+.pages{max-width:1200px;margin:20px auto 60px;padding:0 20px}
+
+/* ====================================================
+   REPORT PAGE — mirrors preview.html structure exactly
+   ==================================================== */
+.rp{
+  background:var(--w);width:100%;max-width:900px;
+  margin:0 auto 28px;
+  border:4px solid var(--royal);
+  border-radius:4px;
+  box-shadow:var(--sh-xl),0 0 0 1px rgba(26,58,140,.06);
+  position:relative;overflow:hidden;
+  min-height:1050px;display:none;
+  animation:rpIn .35s ease forwards;
+}
+.rp.vis{display:block}
+@keyframes rpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Inner accent border */
+.rp::before{
+  content:'';position:absolute;top:5px;left:5px;right:5px;bottom:5px;
+  border:1.5px solid var(--b200);border-radius:2px;pointer-events:none;z-index:1;
+}
+/* Top gradient strip */
+.rp::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--royal),var(--royal-l),var(--g500));
+  z-index:2;
+}
+
+.rp-in{padding:28px 36px;position:relative;z-index:2}
+
+/* PAGE LOGO STRIP */
+.rp-logo{text-align:center;padding-bottom:10px;border-bottom:3px solid var(--royal);margin-bottom:14px}
+.rp-logo img{height:50px;width:auto;object-fit:contain;display:block;margin:0 auto}
+.rp-org{text-align:center;margin-bottom:16px}
+.rp-org h3{font-family:'Playfair Display',serif;font-size:.84rem;font-weight:800;letter-spacing:2px;color:var(--royal-d);text-transform:uppercase}
+.rp-org h4{font-size:.7rem;font-weight:600;letter-spacing:1.5px;color:var(--royal-m)}
+.rp-org p{font-size:.64rem;letter-spacing:3px;color:var(--f400)}
+
+/* COVER */
+.cv{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:990px;text-align:center;padding:0 20px}
+.cv-orn{width:60px;height:3px;background:linear-gradient(90deg,var(--royal),var(--g400));margin:12px auto;border-radius:2px}
+.cv-pre{font-size:.66rem;font-weight:700;letter-spacing:4px;color:var(--f400);text-transform:uppercase;margin:20px 0 4px}
+.cv-hosts{font-size:.84rem;font-weight:600;color:var(--royal)}
+.cv-name{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--f900);letter-spacing:2px;text-transform:uppercase;line-height:1.15;margin:28px 0 10px;padding:20px 16px;border-top:3px double var(--royal);border-bottom:3px double var(--royal)}
+.cv-tag{font-family:'Crimson Pro',serif;font-size:1.08rem;font-style:italic;color:var(--royal-m)}
+.cv-label{display:inline-block;background:var(--royal-d);color:var(--w);padding:9px 34px;font-size:.76rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;margin:34px 0 16px;border-radius:4px}
+.cv-meta{margin-top:24px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.cv-mi{font-size:.8rem;color:var(--f600);display:flex;align-items:center;gap:8px;background:var(--b50);padding:6px 14px;border-radius:var(--r-full);border:1px solid var(--b100)}
+.cv-mi i{color:var(--royal);font-size:.72rem}
+.cv-mi strong{color:var(--f900)}
+
+/* SECTION BAR */
+.sec-bar{background:linear-gradient(135deg,var(--royal-d),var(--royal));padding:10px 16px;margin:18px -36px;color:var(--w);text-align:center;position:relative}
+.sec-bar h2{font-family:'Playfair Display',serif;font-size:.92rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.sec-bar .sb-sub{font-size:.64rem;opacity:.75;margin-top:2px;letter-spacing:1px;font-style:italic}
+.sec-bar::before,.sec-bar::after{content:'';position:absolute;top:50%;width:20px;height:1px;background:rgba(255,255,255,.3)}
+.sec-bar::before{left:14px;transform:translateY(-50%)}
+.sec-bar::after{right:14px;transform:translateY(-50%)}
+
+.sub-h{font-size:.8rem;font-weight:700;color:var(--royal);margin:14px 0 7px;padding-bottom:3px;border-bottom:2px solid var(--b100);text-transform:uppercase;letter-spacing:.4px;display:flex;align-items:center;gap:6px}
+.sub-h::before{content:'';width:3px;height:14px;background:var(--royal);border-radius:2px;display:inline-block}
+
+/* INFO TABLE */
+.itbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.76rem}
+.itbl td{padding:7px 10px;border:1px solid var(--b100);vertical-align:top}
+.itbl .lb{background:var(--royal);color:var(--w);font-weight:600;width:36%;font-size:.7rem;text-transform:uppercase;letter-spacing:.4px}
+.itbl .vl{background:var(--b50);color:var(--f800)}
+.itbl tr:nth-child(even) .lb{background:var(--royal-m)}
+.itbl tr:nth-child(even) .vl{background:var(--w)}
+
+/* DATA TABLE */
+.dtbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.76rem}
+.dtbl thead th{background:var(--royal);color:var(--w);padding:8px 10px;text-align:left;font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.4px;border:1px solid var(--royal-d)}
+.dtbl tbody td{padding:7px 10px;border:1px solid var(--b100);color:var(--f700)}
+.dtbl tbody tr:nth-child(even){background:var(--b50)}
+.dtbl tbody tr:hover{background:var(--b100)}
+.dtbl tfoot td{background:var(--royal-d);color:var(--w);font-weight:700;padding:8px 10px;border:1px solid var(--royal-d);font-size:.8rem}
+.dtbl tfoot .tv{color:var(--gold-l);font-size:.82rem}
+.dtbl .sn{text-align:center;width:40px;font-weight:600;color:var(--royal)}
+.dtbl .amt{text-align:right;font-weight:500}
+
+/* IC TABLE */
+.ictbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.76rem}
+.ictbl thead th{background:var(--royal);color:var(--w);padding:7px 10px;font-weight:600;font-size:.68rem;text-transform:uppercase;border:1px solid var(--royal-d)}
+.ictbl tbody td{padding:6px 10px;border:1px solid var(--b100);color:var(--f700)}
+.ictbl tbody tr:nth-child(even){background:var(--b50)}
+
+/* DESCRIPTION */
+.desc{font-family:'Crimson Pro','Inter',serif;font-size:.88rem;color:var(--f700);line-height:1.85;text-align:justify}
+.desc p{margin-bottom:10px;text-indent:22px}
+.obj-list{margin:7px 0 7px 18px;font-size:.82rem;color:var(--f700)}
+.obj-list li{margin-bottom:4px;padding-left:4px}
+.obj-list li::marker{color:var(--royal)}
+
+/* POSTER GRID */
+.ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.ps-card{border:2px solid var(--b100);border-radius:var(--r-sm);overflow:hidden;text-align:center;transition:var(--tr)}
+.ps-card:hover{border-color:var(--royal)}
+.ps-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.ps-cap{background:var(--royal);color:var(--w);padding:6px 8px;font-size:.68rem;font-weight:600}
+
+/* PHOTO GRID — 3 col, no captions */
+.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.ph-card{border:2px solid var(--b100);border-radius:var(--r-sm);overflow:hidden;position:relative;aspect-ratio:4/3;transition:var(--tr)}
+.ph-card:hover{border-color:var(--royal)}
+.ph-card img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-num{position:absolute;top:4px;left:4px;background:var(--royal);color:var(--w);font-size:.56rem;font-weight:700;padding:2px 7px;border-radius:var(--r-full)}
+
+/* FINANCIAL SUMMARY */
+.fin-sum{margin:14px 0;border:2px solid var(--b200);border-radius:var(--r-md);overflow:hidden}
+.fr{display:flex;border-bottom:1px solid var(--b100)}
+.fr:last-child{border-bottom:none}
+.fr-l{flex:1;padding:10px 14px;font-size:.78rem;font-weight:600;color:var(--w)}
+.fr-v{flex:1;padding:10px 14px;font-size:.82rem;font-weight:700;text-align:right}
+.fr-inc .fr-l{background:var(--royal-l)}.fr-inc .fr-v{background:var(--b50);color:var(--royal-d)}
+.fr-exp .fr-l{background:var(--royal-m)}.fr-exp .fr-v{background:var(--w);color:var(--royal-d)}
+.fr-net .fr-l{background:var(--royal-d)}.fr-net .fr-v{background:var(--royal-d);color:var(--g300);font-size:.88rem}
+
+/* SIGNATURE */
+.sig{display:flex;justify-content:space-between;margin-top:54px;padding-top:16px}
+.sig-it{text-align:center;flex:1}
+.sig-ln{width:150px;height:1px;background:var(--royal);margin:0 auto 6px}
+.sig-nm{font-size:.76rem;font-weight:700;color:var(--royal-d)}
+.sig-rl{font-size:.64rem;color:var(--f500)}
+
+/* PAGE FOOTER */
+.rp-ft{margin-top:auto;padding-top:12px;border-top:2px solid var(--royal);display:flex;justify-content:space-between;align-items:center;font-size:.62rem;color:var(--f400)}
+.rp-ft .pn{background:var(--royal);color:var(--w);padding:2px 10px;border-radius:var(--r-full);font-weight:700;font-size:.64rem}
+
+/* NO DATA */
+.nd{text-align:center;padding:30px 16px;color:var(--f400);font-style:italic;font-size:.82rem}
+
+/* ERROR / EMPTY */
+.err-box{max-width:620px;margin:50px auto;text-align:center;background:var(--w);border-radius:var(--r-xl);padding:50px 36px;box-shadow:var(--sh-xl);border:2px solid var(--b100)}
+.err-box.err-red{border-color:#fecaca}
+.err-ico{width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.err-ico.blue{background:var(--b50);border:2px solid var(--b100)}.err-ico.blue i{color:var(--royal)}
+.err-ico.red{background:#fee2e2;border:2px solid #fecaca}.err-ico.red i{color:var(--red)}
+.err-ico i{font-size:2.2rem}
+.err-box h2{font-family:'Playfair Display',serif;color:var(--f900);margin-bottom:10px;font-size:1.25rem}
+.err-box p{color:var(--f500);margin-bottom:18px;font-size:.88rem}
+.err-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* TOAST */
+.toast-box{position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{background:var(--w);border-radius:var(--r-lg);padding:13px 18px;box-shadow:var(--sh-xl);display:flex;align-items:center;gap:11px;min-width:300px;max-width:420px;pointer-events:auto;transform:translateX(130%);transition:transform .4s cubic-bezier(.4,0,.2,1);border:2px solid var(--b100)}
+.toast.show{transform:translateX(0)}
+.toast.t-ok{border-color:var(--g200)}.toast.t-err{border-color:#fecaca}.toast.t-w{border-color:#fcd34d}
+.t-i{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.74rem;flex-shrink:0}
+.t-ok .t-i{background:var(--g100);color:var(--g600)}.t-err .t-i{background:#fee2e2;color:var(--red-d)}.t-w .t-i{background:#fef3c7;color:#92400e}
+.t-t{flex:1}.t-t strong{display:block;font-size:.8rem;color:var(--f800)}.t-t span{font-size:.7rem;color:var(--f500)}
+.t-x{background:none;color:var(--f400);font-size:.9rem;padding:3px;transition:var(--tr)}
+.t-x:hover{color:var(--f700)}
+
+/* SPINNER */
+.sp-ov{position:fixed;inset:0;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);z-index:99998;display:none;align-items:center;justify-content:center}
+.sp-ov.on{display:flex}
+.sp-box{background:var(--w);border-radius:var(--r-xl);padding:36px 48px;text-align:center;box-shadow:var(--sh-2xl);border:2px solid var(--b100)}
+.sp{width:46px;height:46px;border:4px solid var(--b100);border-top-color:var(--royal);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
+@keyframes spin{100%{transform:rotate(360deg)}}
+.sp-box p{color:var(--f600);font-size:.88rem;font-weight:500}
+
+/* SITE FOOTER */
+.site-ft{background:var(--w);border-top:2px solid var(--b100);color:var(--f600);padding:24px 20px;text-align:center}
+.ft-brand{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--royal);letter-spacing:2px}
+.ft-sub{font-size:.74rem;color:var(--f400);letter-spacing:1px;margin-top:2px}
+.ft-rule{width:50px;height:2px;background:linear-gradient(90deg,var(--royal),var(--g400));margin:9px auto;border-radius:2px}
+.ft-copy{font-size:.66rem;color:var(--f400)}
+
+/* RESPONSIVE */
+@media(max-width:960px){.rp{max-width:100%;min-height:auto}.rp-in{padding:20px 22px}.cv-name{font-size:1.5rem}}
+@media(max-width:768px){.tb-c{flex-direction:column;align-items:flex-start}.pg-ctrl{flex-direction:column;align-items:flex-start}.ph-grid{grid-template-columns:1fr 1fr}.ps-grid{grid-template-columns:1fr}.cv-name{font-size:1.2rem}.sec-bar{margin:14px -22px}}
+@media(max-width:480px){.pages{padding:0 8px}.rp-in{padding:14px}.cv-name{font-size:1rem;padding:14px 8px}.sig{flex-direction:column;gap:26px}}
+@media print{
+.logo-bar,.org-bar,.toolbar,.pg-ctrl,.site-ft,.toast-box,.sp-ov,.bg-top{display:none!important}
+.pages{margin:0;padding:0}.rp{display:block!important;border:3px solid var(--royal)!important;box-shadow:none!important;margin:0!important;page-break-after:always;min-height:auto}
+.rp::before{display:none}.rp::after{display:none}
+body{background:var(--w)!important}.bg-base{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-base"></div>
+<div class="bg-top"></div>
+<div class="toast-box" id="tBox"></div>
+<div class="sp-ov" id="spOv"><div class="sp-box"><div class="sp"></div><p id="spTxt">Loading...</p></div></div>
+
+<!-- LOGO BAR -->
+<header class="logo-bar"><div class="logo-bar-c"><img src="https://res.cloudinary.com/eeui4hil/image/upload/v1784396567/LOGO_SET_-_PRIMARY_COLOR_b1bib7.png" alt="Rotaract District 3206" onerror="this.style.display='none'"></div></header>
+
+<!-- ORG HEADER -->
+<section class="org-bar"><h1>ROTARACT DISTRICT ORGANISATION</h1><h2>ROTARY INTERNATIONAL DISTRICT 3206</h2><p class="rgn">(COIMBATORE | PALAKKAD)</p></section>
+
+<!-- TOOLBAR -->
+<nav class="toolbar"><div class="tb-c">
+<div class="tb-l">
+<a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Dashboard</a>
+<span class="ev-nm" id="tbName">Loading...</span>
+</div>
+<div class="tb-r">
+<button class="btn btn-outline btn-sm" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+<button class="btn btn-blue btn-sm" id="btnEdit"><i class="fas fa-edit"></i> Edit</button>
+<button class="btn btn-green" onclick="genDocx()"><i class="fas fa-file-word"></i> Download .DOCX</button>
+</div>
+</div></nav>
+
+<!-- PAGE CONTROLS -->
+<div class="pg-ctrl" id="pgCtrl">
+<div class="pg-dots" id="pgDots"></div>
+<div class="pg-r">
+<span class="pg-info" id="pgInfo">Page 1 of 1</span>
+<div class="pg-arrows">
+<button id="btnPrev" onclick="go(cur-1)" disabled><i class="fas fa-chevron-left"></i></button>
+<button id="btnNext" onclick="go(cur+1)"><i class="fas fa-chevron-right"></i></button>
+</div>
+<button class="btn btn-green btn-sm" onclick="showAll()"><i class="fas fa-eye"></i> Show All</button>
+</div>
+</div>
+
+<!-- PAGES -->
+<div class="pages" id="pagesWrap"></div>
+
+<!-- FOOTER -->
+<footer class="site-ft">
+<div class="ft-brand">ROTARACT DISTRICT ORGANISATION</div>
+<div class="ft-sub">ROTARY INTERNATIONAL DISTRICT 3206 | COIMBATORE | PALAKKAD</div>
+<div class="ft-rule"></div>
+<div class="ft-copy">Event Report System -- Service Above Self</div>
+</footer>
+
+<script>
+var SB='https://ryzngiauqxosdjopherr.supabase.co',
+KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ5em5naWF1cXhvc2Rqb3BoZXJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjM5NjgsImV4cCI6MjA5OTkzOTk2OH0.RxBUNsogwx2HB81_smGZGc-SR6A0ENkmKQ_LWQ3lUjo',
+R=SB+'/rest/v1',F=SB+'/functions/v1',
+HDR={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=representation'},
+LOGO='https://res.cloudinary.com/eeui4hil/image/upload/v1784396567/LOGO_SET_-_PRIMARY_COLOR_b1bib7.png';
+
+var eId=null,rd=null,cur=0,total=0,allVis=false;
+
+document.addEventListener('DOMContentLoaded',function(){
+  var p=new URLSearchParams(window.location.search);
+  eId=p.get('id');
+  if(!eId||eId==='null'||eId==='undefined'||!eId.trim()){eId=null;showNoEv();return}
+  document.getElementById('btnEdit').onclick=function(){location.href='form.html?id='+encodeURIComponent(eId)};
+  loadReport();
+});
+
+async function rpc(fn,params){
+  var r=await fetch(R+'/rpc/'+fn,{method:'POST',headers:HDR,body:JSON.stringify(params)});
+  if(!r.ok){var e=await r.json().catch(function(){return{}});throw new Error(e.message||'RPC Error')}
+  return r.json();
+}
+
+function showNoEv(){
+  document.getElementById('tbName').textContent='No Event Selected';
+  document.title='No Event | Preview';
+  document.getElementById('pgCtrl').style.display='none';
+  document.getElementById('pagesWrap').innerHTML='<div class="err-box"><div class="err-ico blue"><i class="fas fa-file-alt"></i></div><h2>No Event Selected</h2><p>Select an event from the dashboard to preview its report.</p><div class="err-row"><a href="index.html" class="btn btn-blue"><i class="fas fa-arrow-left"></i> Dashboard</a></div></div>';
+}
+
+async function loadReport(){
+  spin('Loading report data...');
+  try{
+    var d=await rpc('get_complete_event_report',{p_event_id:eId});
+    if(!d||d.error)throw new Error(d?d.error:'Empty response');
+    if(!d.event)throw new Error('Event data not found');
+    rd=d;
+    document.getElementById('tbName').textContent=d.event.event_name||'Report';
+    document.title=(d.event.event_name||'Event')+' | Preview';
+    buildPages();
+    toast('ok','Loaded','Report rendered successfully');
+  }catch(err){
+    document.getElementById('tbName').textContent='Error';
+    document.getElementById('pgCtrl').style.display='none';
+    document.getElementById('pagesWrap').innerHTML='<div class="err-box err-red"><div class="err-ico red"><i class="fas fa-exclamation-triangle"></i></div><h2>Failed to Load</h2><p>'+esc(err.message)+'</p><p style="font-size:.74rem;color:var(--f400)">Event ID: '+esc(String(eId))+'</p><div class="err-row"><a href="index.html" class="btn btn-blue"><i class="fas fa-arrow-left"></i> Dashboard</a><button class="btn btn-outline" onclick="location.reload()"><i class="fas fa-redo"></i> Retry</button></div></div>';
+    toast('err','Load Failed',err.message);
+  }finally{unspin()}
+}
+
+// ============================================================
+// BUILD ALL PAGES
+// ============================================================
+function buildPages(){
+  var w=document.getElementById('pagesWrap');
+  w.innerHTML='';
+  var pgs=[];
+  pgs.push(pgCover());
+  pgs.push(pgDetails());
+  if(rd.posters&&rd.posters.length)pgs.push(pgPosters());
+  var aI=rd.agenda?rd.agenda.inauguration:[];
+  var aS=rd.agenda?rd.agenda.event_schedule:[];
+  var aV=rd.agenda?rd.agenda.valedictory:[];
+  if(aI&&aI.length)pgs.push(pgAgenda('INAUGURATION CEREMONY','Opening Ceremony Schedule',aI));
+  if(aS&&aS.length)pgs.push(pgAgenda('EVENT SCHEDULE','Main Event Programme',aS));
+  if(aV&&aV.length)pgs.push(pgAgenda('VALEDICTORY CEREMONY','Closing Ceremony Schedule',aV));
+  var incF=rd.financials?rd.financials.income:null;
+  var expF=rd.financials?rd.financials.expenditure:null;
+  var spF=rd.financials?rd.financials.sponsorship:null;
+  if(incF&&incF.items&&incF.items.length)pgs.push(pgIncome());
+  if(expF&&expF.items&&expF.items.length)pgs.push(pgExpenditure());
+  if(spF&&spF.items&&spF.items.length)pgs.push(pgSponsorship());
+  if(rd.participants&&rd.participants.items&&rd.participants.items.length)pgs.push(pgParticipants());
+  if(rd.photos&&rd.photos.length)pgs.push(pgPhotos());
+  pgs.push(pgFinal());
+  total=pgs.length;
+  pgs.forEach(function(html,i){
+    var d=document.createElement('div');
+    d.className='rp'+(i===0?' vis':'');
+    d.id='rp-'+i;
+    d.innerHTML=html;
+    w.appendChild(d);
+  });
+  buildDots();
+  updNav();
+}
+
+// PAGE HEADER — logo + org names
+function hdr(){
+  return '<div class="rp-logo"><img src="'+LOGO+'" alt="Rotaract" onerror="this.style.display=\'none\'"></div>'+
+    '<div class="rp-org"><h3>ROTARACT DISTRICT ORGANISATION</h3><h4>ROTARY INTERNATIONAL DISTRICT 3206</h4><p>(COIMBATORE | PALAKKAD)</p></div>';
+}
+
+// PAGE FOOTER
+function ftr(n){
+  return '<div class="rp-ft"><span>'+esc(rd.event.event_name)+' | District 3206</span><span class="pn">Page '+n+'</span></div>';
+}
+
+// COVER PAGE
+function pgCover(){
+  var e=rd.event;
+  var hosts=(e.host_clubs||[]).join(' & ');
+  return '<div class="rp-in"><div class="cv">'+
+    '<div class="rp-logo" style="border-bottom:none;margin-bottom:0"><img src="'+LOGO+'" alt="Logos" onerror="this.style.display=\'none\'"></div>'+
+    '<div class="rp-org" style="margin-bottom:0"><h3>ROTARACT DISTRICT ORGANISATION</h3><h4>ROTARY INTERNATIONAL DISTRICT 3206</h4><p>(COIMBATORE | PALAKKAD)</p></div>'+
+    '<div class="cv-orn"></div>'+
+    (hosts?'<div class="cv-pre">HOSTED BY</div><div class="cv-hosts">'+esc(hosts)+'</div>':'')+
+    '<div class="cv-name">'+esc(e.event_name)+'</div>'+
+    (e.event_tagline?'<div class="cv-tag">"'+esc(e.event_tagline)+'"</div>':'')+
+    '<div class="cv-label">EVENT REPORT</div>'+
+    '<div class="cv-meta">'+
+    '<div class="cv-mi"><i class="fas fa-calendar-alt"></i><strong>'+fmtD(e.event_date)+'</strong>'+(e.event_end_date&&e.event_end_date!==e.event_date?' to '+fmtD(e.event_end_date):'')+'</div>'+
+    '<div class="cv-mi"><i class="fas fa-clock"></i><strong>'+fmtT(e.event_time)+'</strong>'+(e.event_end_time?' - '+fmtT(e.event_end_time):'')+'</div>'+
+    '<div class="cv-mi"><i class="fas fa-map-marker-alt"></i><strong>'+esc(e.event_venue)+'</strong></div>'+
+    '</div></div></div>';
+}
+
+// EVENT DETAILS PAGE
+function pgDetails(){
+  var e=rd.event;
+  var ic=e.event_incharges||[];
+  var gs=e.special_guests||[];
+  var h='<div class="rp-in">'+hdr()+
+    '<div class="sec-bar"><h2>EVENT DETAILS</h2><div class="sb-sub">'+esc(e.event_name)+'</div></div>'+
+    '<table class="itbl">'+
+    [['Event Name',e.event_name],
+     ['Date',fmtD(e.event_date)+(e.event_end_date&&e.event_end_date!==e.event_date?' to '+fmtD(e.event_end_date):'')],
+     ['Time',fmtT(e.event_time)+(e.event_end_time?' to '+fmtT(e.event_end_time):'')],
+     ['Venue',(e.event_venue||'-')+(e.event_venue_address?', '+e.event_venue_address:'')],
+     ['Category',e.event_category||'-'],
+     ['Host Club(s)',(e.host_clubs||[]).join(', ')||'-'],
+     ['Chief Guest',(e.chief_guest||'-')+(e.chief_guest_designation?', '+e.chief_guest_designation:'')],
+     ['Expected Participants',e.expected_participants||0],
+     ['Actual Participants',e.actual_participants||0],
+     ['Number of Clubs',e.number_of_clubs||0],
+     ['Report Prepared By',e.report_prepared_by||'-'],
+     ['Report Status',(e.report_status||'draft').toUpperCase()]
+    ].map(function(r){return '<tr><td class="lb">'+esc(r[0])+'</td><td class="vl">'+esc(String(r[1]))+'</td></tr>'}).join('')+
+    '</table>';
+
+  if(ic.length){
+    h+='<div class="sub-h">Event In-charges</div>'+
+      '<table class="ictbl"><thead><tr><th>#</th><th>Name</th><th>Role</th><th>Club</th><th>Contact</th></tr></thead><tbody>'+
+      ic.map(function(c,i){return'<tr><td style="text-align:center">'+(i+1)+'</td><td>'+esc(c.name||'-')+'</td><td>'+esc(c.role||'-')+'</td><td>'+esc(c.club||'-')+'</td><td>'+esc(c.contact||c.email||'-')+'</td></tr>'}).join('')+
+      '</tbody></table>';
+  }
+
+  if(gs.length){
+    h+='<div class="sub-h">Special Guests</div>'+
+      '<table class="ictbl"><thead><tr><th>#</th><th>Name</th><th>Designation</th></tr></thead><tbody>'+
+      gs.map(function(g,i){return'<tr><td style="text-align:center">'+(i+1)+'</td><td>'+esc(g.name||'-')+'</td><td>'+esc(g.designation||'-')+'</td></tr>'}).join('')+
+      '</tbody></table>';
+  }
+
+  h+='<div class="sec-bar"><h2>EVENT DESCRIPTION</h2></div><div class="desc">';
+  var paras=(e.event_description||'').split('\n\n').filter(function(p){return p.trim()});
+  if(paras.length)paras.forEach(function(p){h+='<p>'+esc(p.trim())+'</p>'});
+  else if(e.event_description)h+='<p>'+esc(e.event_description)+'</p>';
+  else h+='<p class="nd">No description provided.</p>';
+  h+='</div>';
+
+  if(e.event_objectives&&e.event_objectives.length){
+    h+='<div class="sub-h">Objectives</div><ul class="obj-list">'+
+      e.event_objectives.map(function(o){return'<li>'+esc(o)+'</li>'}).join('')+'</ul>';
+  }
+  if(e.event_outcomes&&e.event_outcomes.length){
+    h+='<div class="sub-h">Outcomes and Highlights</div><ul class="obj-list">'+
+      e.event_outcomes.map(function(o){return'<li>'+esc(o)+'</li>'}).join('')+'</ul>';
+  }
+
+  h+=ftr(2)+'</div>';
+  return h;
+}
+
+// POSTERS PAGE
+function pgPosters(){
+  var ps=rd.posters||[];
+  return '<div class="rp-in">'+hdr()+
+    '<div class="sec-bar"><h2>EVENT POSTERS</h2></div>'+
+    '<div class="ps-grid">'+
+    ps.slice(0,4).map(function(p,i){
+      return '<div class="ps-card"><img src="'+p.poster_url+'" alt="'+esc(p.poster_title||'Poster')+'" loading="lazy"><div class="ps-cap">'+esc(p.poster_title||'Poster '+(i+1))+'</div></div>';
+    }).join('')+
+    '</div>'+ftr(3)+'</div>';
+}
+
+// AGENDA PAGE — S.No | Time | Event Agenda ONLY (no Speaker)
+function pgAgenda(title,sub,items){
+  return '<div class="rp-in">'+hdr()+
+    '<div class="sec-bar"><h2>AGENDA - '+title+'</h2><div class="sb-sub">'+sub+'</div></div>'+
+    '<table class="dtbl"><thead><tr><th>S.No</th><th>Time</th><th>Event Agenda</th></tr></thead><tbody>'+
+    items.map(function(a){
+      return '<tr><td class="sn">'+a.sno+'</td><td>'+esc(a.time_slot||'-')+'</td><td>'+esc(a.agenda_item||'-')+'</td></tr>';
+    }).join('')+
+    '</tbody></table>'+ftr('-')+'</div>';
+}
+
+// INCOME PAGE
+function pgIncome(){
+  var f=rd.financials.income;
+  return '<div class="rp-in">'+hdr()+
+    '<div class="sec-bar"><h2>INCOME DETAILS</h2><div class="sb-sub">Financial Statement - Income</div></div>'+
+    '<table class="dtbl"><thead><tr><th>S.No</th><th>Particular</th><th style="text-align:right">Amount (in Rs.)</th></tr></thead><tbody>'+
+    (f.items||[]).map(function(i){
+      return '<tr><td class="sn">'+i.sno+'</td><td>'+esc(i.particular||'-')+'</td><td class="amt">'+fmtC(i.amount_rs)+'</td></tr>';
+    }).join('')+
+    '</tbody><tfoot><tr><td colspan="2" style="text-align:right">TOTAL INCOME</td><td class="tv" style="text-align:right">'+fmtC(f.total)+'</td></tr></tfoot></table>'+
+    ftr('-')+'</div>';
+}
+
+// EXPENDITURE PAGE
+function pgExpenditure(){
+  var ex=rd.financials.expenditure;
+  var inc=rd.financials.income;
+  var net=(inc?inc.total:0)-(ex?ex.total:0);
+  return '<div class="rp-in">'+hdr()+
+    '<div class="sec-bar"><h2>EXPENDITURE DETAILS</h2><div class="sb-sub">Financial Statement - Expenditure</div></div>'+
+    '<table class="dtbl"><thead><tr><th>S.No</th><th>Particular</th><th style="text-align:right">Amount (in Rs.)</th></tr></thead><tbody>'+
+    (ex.items||[]).map(function(e){
+      return '<tr><td class="sn">'+e.sno+'</td><td>'+esc(e.particular||'-')+'</td><td class="amt">'+fmtC(e.amount_rs)+'</td></tr>';
+    }).join('')+
+    '</tbody><tfoot><tr><td colspan="2" style="text-align:right">TOTAL EXPENDITURE</td><td class="tv" style="text-align:right">'+fmtC(ex.total)+'</td></tr></tfoot></table>'+
+    '<div class="sub-h">Financial Summary</div>'+
+    '<div class="fin-sum">'+
+    '<div class="fr fr-inc"><div class="fr-l">Total Income</div><div class="fr-v">'+fmtC(inc?inc.total:0)+'</div></div>'+
+    '<div class="fr fr-exp"><div class="fr-l">Total Expenditure</div><div class="fr-v">'+fmtC(ex?ex.total:0)+'</div></div>'+
+    '<div class="fr fr-net"><div class="fr-l">NET BALANCE</div><div class="fr-v">'+fmtC(net)+'</div></div>'+
+    '</div>'+ftr('-')+'</div>';
+}
+
+// SPONSORSHIP PAGE
+function pgSponsorship(){
+  var sp=rd.financials.sponsorship;
+  return '<div class="rp-in">'+hdr()+
+    '<div class="sec-bar"><h2>SPONSORSHIP DETAILS</h2><div class="sb-sub">Our Valued Sponsors and Partners</div></div>'+
+    '<table class="dtbl"><thead><tr><th>S.No</th><th>Sponsor Name</th><th style="text-align:right">Sponsor Amount (in Rs.)</th></tr></thead><tbody>'+
+    (sp.items||[]).map(function(s){
+      return '<tr><td class="sn">'+s.sno+'</td><td>'+esc(s.sponsor_name||'-')+'</td><td class="amt">'+fmtC(s.sponsor_amount)+'</td></tr>';
+    }).join('')+
+    '</tbody><tfoot><tr><td colspan="2" style="text-align:right">TOTAL SPONSORSHIP</td><td class="tv" style="text-align:right">'+fmtC(sp.total)+'</td></tr></tfoot></table>'+
+    ftr('-')+'</div>';
+}
+
+// PARTICIPANTS PAGE
+function pgParticipants(){
+  var pt=rd.participants;
+  return '<div class="rp-in">'+hdr()+
+    '<div class="sec-bar"><h2>PARTICIPANTS LIST</h2><div class="sb-sub">Total Participants: '+(pt.total_count||0)+'</div></div>'+
+    '<table class="dtbl"><thead><tr><th>S.No</th><th>Name</th><th>Club</th><th>Portfolio</th></tr></thead><tbody>'+
+    (pt.items||[]).map(function(p){
+      return '<tr><td class="sn">'+p.sno+'</td><td>'+esc(p.participant_name||'-')+'</td><td>'+esc(p.club_name||'-')+'</td><td>'+esc(p.portfolio||'-')+'</td></tr>';
+    }).join('')+
+    '</tbody><tfoot><tr><td colspan="3" style="text-align:right">TOTAL PARTICIPANTS</td><td style="text-align:center;font-weight:700;color:var(--gold-l)">'+(pt.total_count||0)+'</td></tr></tfoot></table>'+
+    ftr('-')+'</div>';
+}
+
+// PHOTOS PAGE — 3-col grid, no captions
+function pgPhotos(){
+  var phs=rd.photos||[];
+  return '<div class="rp-in">'+hdr()+
+    '<div class="sec-bar"><h2>LIVE ACTION PHOTOGRAPHS</h2><div class="sb-sub">Event Gallery</div></div>'+
+    '<div class="ph-grid">'+
+    phs.slice(0,20).map(function(p,i){
+      return '<div class="ph-card"><span class="ph-num">'+(i+1)+'</span><img src="'+p.photo_url+'" alt="Photo '+(i+1)+'" loading="lazy"></div>';
+    }).join('')+
+    '</div>'+ftr('-')+'</div>';
+}
+
+// FINAL PAGE
+function pgFinal(){
+  var e=rd.event;
+  var has=e.acknowledgements||e.conclusions||e.any_other_information;
+  var h='<div class="rp-in">'+hdr();
+  if(has){
+    h+='<div class="sec-bar"><h2>ACKNOWLEDGEMENTS AND CONCLUSION</h2></div>';
+    if(e.acknowledgements){h+='<div class="sub-h">Acknowledgements</div><div class="desc"><p>'+esc(e.acknowledgements)+'</p></div>'}
+    if(e.conclusions){h+='<div class="sub-h">Conclusion</div><div class="desc"><p>'+esc(e.conclusions)+'</p></div>'}
+    if(e.any_other_information){h+='<div class="sub-h">Any Other Information</div><div class="desc"><p>'+esc(e.any_other_information)+'</p></div>'}
+  }
+  h+='<div class="sig">'+
+    '<div class="sig-it"><div class="sig-ln"></div><div class="sig-nm">Event Director / In-Charge</div><div class="sig-rl">Rotaract District 3206</div></div>'+
+    '<div class="sig-it"><div class="sig-ln"></div><div class="sig-nm">District Rotaract Representative</div><div class="sig-rl">Rotary International District 3206</div></div>'+
+    '</div>';
+  h+='<div style="text-align:center;margin-top:36px;padding:10px;background:var(--royal);border-radius:4px">'+
+    '<span style="color:var(--w);font-size:.68rem;letter-spacing:2px;font-weight:500">Service Above Self | Rotaract District Organisation | Rotary International District 3206</span>'+
+    '</div>';
+  h+=ftr('-')+'</div>';
+  return h;
+}
+
+// ============================================================
+// PAGE NAVIGATION
+// ============================================================
+function buildDots(){
+  var c=document.getElementById('pgDots');
+  c.innerHTML='';
+  for(var i=0;i<total;i++){
+    var d=document.createElement('div');
+    d.className='pd'+(i===0?' on':'');
+    d.title='Page '+(i+1);
+    (function(idx){d.onclick=function(){go(idx)}})(i);
+    c.appendChild(d);
+  }
+}
+
+function go(n){
+  if(n<0||n>=total)return;
+  allVis=false;cur=n;
+  document.querySelectorAll('.rp').forEach(function(p,i){p.classList.toggle('vis',i===n)});
+  updNav();
+  document.querySelector('.pages').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showAll(){
+  allVis=true;
+  document.querySelectorAll('.rp').forEach(function(p){p.classList.add('vis')});
+  updNav();
+}
+
+function updNav(){
+  document.getElementById('pgInfo').textContent=allVis?'All '+total+' pages':'Page '+(cur+1)+' of '+total;
+  document.getElementById('btnPrev').disabled=allVis||cur===0;
+  document.getElementById('btnNext').disabled=allVis||cur>=total-1;
+  document.querySelectorAll('.pd').forEach(function(d,i){d.classList.toggle('on',allVis||i===cur)});
+}
+
+// ============================================================
+// DOCX GENERATION
+// ============================================================
+async function genDocx(){
+  if(!eId){toast('err','Error','No event ID');return}
+  spin('Generating .DOCX report...');
+  try{
+    var r;
+    try{
+      r=await fetch(F+'/generate-docx',{
+        method:'POST',
+        headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},
+        body:JSON.stringify({event_id:eId})
+      });
+    }catch(ne){r=null}
+
+    if(r&&r.ok){
+      var ct=r.headers.get('Content-Type')||'';
+      if(ct.indexOf('application/json')!==-1){var ej=await r.json();throw new Error(ej.error||ej.message||'Edge error')}
+      var blob=await r.blob();
+      if(blob.size<200)throw new Error('Generated file too small');
+      var cd=r.headers.get('Content-Disposition')||'';
+      var fn='event_report.docx';
+      var m=cd.match(/filename="?([^"]+)"?/);if(m)fn=m[1];
+      dlBlob(blob,fn);
+      toast('ok','Downloaded',fn);
+    }else{
+      if(typeof RotaractApp!=='undefined'&&RotaractApp.DocxGenerator){
+        await RotaractApp.DocxGenerator.generate(eId);
+      }else{
+        await ldS('app.js');
+        if(typeof RotaractApp!=='undefined')await RotaractApp.DocxGenerator.generate(eId);
+        else throw new Error('DOCX generator unavailable');
+      }
+    }
+  }catch(err){toast('err','DOCX Failed',err.message)}finally{unspin()}
+}
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function esc(s){if(!s)return'';var m={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};return String(s).replace(/[&<>"']/g,function(c){return m[c]})}
+function fmtD(d){if(!d)return'-';return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
+function fmtT(t){if(!t)return'';var p=t.split(':');var h=parseInt(p[0]);var m=p[1];var a=h>=12?'PM':'AM';if(h>12)h-=12;if(h===0)h=12;return h.toString().padStart(2,'0')+':'+m+' '+a}
+function fmtC(n){return 'Rs. '+parseFloat(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+
+function dlBlob(b,fn){var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=fn;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u)},200)}
+function ldS(src){return new Promise(function(res,rej){if(document.querySelector('script[src="'+src+'"]')){res();return}var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('Failed to load '+src))};document.head.appendChild(s)})}
+
+function toast(type,title,msg,dur){
+  dur=dur||4500;
+  var cls={ok:'t-ok',err:'t-err',warn:'t-w'}[type]||'t-ok';
+  var ico={ok:'fa-check',err:'fa-times',warn:'fa-exclamation'}[type]||'fa-check';
+  var c=document.getElementById('tBox');
+  var t=document.createElement('div');
+  t.className='toast '+cls;
+  t.innerHTML='<div class="t-i"><i class="fas '+ico+'"></i></div><div class="t-t"><strong>'+esc(title)+'</strong><span>'+esc(msg)+'</span></div><button class="t-x" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>';
+  c.appendChild(t);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.add('show')})});
+  setTimeout(function(){t.classList.remove('show');setTimeout(function(){if(t.parentElement)t.remove()},400)},dur);
+}
+function spin(t){document.getElementById('spTxt').textContent=t||'Loading...';document.getElementById('spOv').classList.add('on')}
+function unspin(){document.getElementById('spOv').classList.remove('on')}
+</script>
+<script src="app.js"></script>
+</body>
+</html>

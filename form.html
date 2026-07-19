@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Builder | Rotaract District 3206</title>
+<link rel="icon" href="https://res.cloudinary.com/eeui4hil/image/upload/v1784396567/LOGO_SET_-_PRIMARY_COLOR_b1bib7.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+--royal:#1a3a8c;--royal-d:#0d2463;--royal-m:#1e4db7;--royal-l:#2563eb;--royal-xl:#3b82f6;
+--b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b400:#60a5fa;
+--g50:#f0fdf4;--g100:#dcfce7;--g200:#bbf7d0;--g300:#86efac;
+--g500:#22c55e;--g600:#16a34a;--g700:#15803d;--g800:#166534;
+--w:#ffffff;--f50:#f9fafb;--f100:#f3f4f6;--f200:#e5e7eb;--f300:#d1d5db;
+--f400:#9ca3af;--f500:#6b7280;--f600:#4b5563;--f700:#374151;--f800:#1f2937;--f900:#111827;
+--red:#ef4444;--red-d:#dc2626;--amber:#f59e0b;
+--sh-sm:0 1px 2px rgba(0,0,0,.04);--sh-md:0 4px 6px -1px rgba(0,0,0,.06);
+--sh-lg:0 10px 15px -3px rgba(0,0,0,.06);--sh-xl:0 20px 25px -5px rgba(0,0,0,.07);
+--sh-2xl:0 25px 50px -12px rgba(0,0,0,.18);
+--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-full:9999px;
+--tr:all .25s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--f50);color:var(--f800);line-height:1.6;min-height:100vh}
+a{text-decoration:none;color:inherit}img{max-width:100%;height:auto}
+button{cursor:pointer;border:none;outline:none;font-family:inherit}
+input,select,textarea{font-family:inherit;outline:none}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--b50)}
+::-webkit-scrollbar-thumb{background:var(--b300);border-radius:10px}
+::selection{background:var(--royal);color:var(--w)}
+
+/* LOGO */
+.logo-bar{background:var(--w);border-bottom:3px solid var(--royal);box-shadow:var(--sh-md);position:sticky;top:0;z-index:1000}
+.logo-bar-c{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:center;padding:10px 20px}
+.logo-bar img{height:52px;width:auto;object-fit:contain}
+
+/* ORG */
+.org-bar{background:linear-gradient(135deg,var(--royal-d),var(--royal) 40%,var(--royal-m));color:var(--w);text-align:center;padding:16px 20px 12px;position:relative;overflow:hidden}
+.org-bar::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(255,255,255,.05)'/%3E%3C/svg%3E") repeat;pointer-events:none}
+.org-bar h1{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;position:relative}
+.org-bar h2{font-size:.8rem;font-weight:500;letter-spacing:2px;opacity:.9;margin-top:2px;position:relative}
+.org-bar .rgn{font-size:.72rem;letter-spacing:4px;opacity:.7;margin-top:2px;position:relative}
+
+/* NAV */
+.nav{background:var(--w);border-bottom:1px solid var(--b100);position:sticky;top:67px;z-index:999;box-shadow:var(--sh-sm)}
+.nav-c{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:8px 20px;gap:10px;flex-wrap:wrap}
+.nav-l{display:flex;align-items:center;gap:10px}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--royal);font-weight:600;font-size:.82rem;padding:7px 14px;border-radius:var(--r-full);background:var(--b50);border:1.5px solid var(--b100);transition:var(--tr)}
+.back-link:hover{background:var(--royal);color:var(--w);border-color:var(--royal)}
+.ev-title{font-size:.95rem;font-weight:700;color:var(--f900);max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-r{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.st-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:var(--r-full);font-size:.64rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.st-draft{background:var(--b50);color:var(--royal);border:1px solid var(--b200)}
+.st-review{background:#fffbeb;color:#92400e;border:1px solid #fcd34d}
+.st-final{background:var(--g50);color:var(--g700);border:1px solid var(--g200)}
+
+/* LAYOUT */
+.wrap{max-width:1440px;margin:0 auto;padding:20px 20px 80px;display:flex;gap:18px}
+
+/* SIDEBAR */
+.sb{width:230px;flex-shrink:0;position:sticky;top:140px;align-self:flex-start}
+.sb-card{background:var(--w);border-radius:var(--r-lg);border:1.5px solid var(--b100);overflow:hidden;box-shadow:var(--sh-md)}
+.sb-top{background:linear-gradient(135deg,var(--royal-d),var(--royal-m));padding:14px 16px;color:var(--w)}
+.sb-top h3{font-size:.74rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.sb-nav{padding:4px 0}
+.sb-item{display:flex;align-items:center;gap:8px;padding:9px 14px;font-size:.78rem;font-weight:500;color:var(--f500);cursor:pointer;transition:var(--tr);border-left:3px solid transparent}
+.sb-item:hover{background:var(--b50);color:var(--royal)}
+.sb-item.on{background:var(--b50);color:var(--royal);border-left-color:var(--royal);font-weight:700}
+.sb-item i{width:15px;text-align:center;font-size:.72rem}
+.sb-badge{margin-left:auto;background:var(--b100);color:var(--royal);font-size:.58rem;font-weight:700;padding:2px 7px;border-radius:var(--r-full);min-width:20px;text-align:center;border:1px solid var(--b200)}
+.sb-item.on .sb-badge{background:var(--royal);color:var(--w);border-color:var(--royal)}
+.sb-item.has .sb-badge{background:var(--g100);color:var(--g700);border-color:var(--g200)}
+.sb-prog{padding:12px 16px;border-top:1px solid var(--b100)}
+.prog-lbl{display:flex;justify-content:space-between;font-size:.68rem;font-weight:600;color:var(--f500);margin-bottom:4px}
+.prog-bg{height:4px;background:var(--b50);border-radius:3px;overflow:hidden;border:1px solid var(--b100)}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--royal),var(--g500));border-radius:3px;transition:width .5s ease}
+
+/* CONTENT */
+.content{flex:1;min-width:0}
+.panel{display:none}.panel.on{display:block}
+
+/* SECTION CARD */
+.sec{background:var(--w);border-radius:var(--r-lg);border:1.5px solid var(--b100);overflow:hidden;box-shadow:var(--sh-md);margin-bottom:18px}
+.sec-hdr{background:linear-gradient(135deg,var(--royal-d),var(--royal));padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.sec-hdr h3{color:var(--w);font-size:.88rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.sec-hdr h3 i{opacity:.8;font-size:.78rem}
+.hdr-acts{display:flex;gap:6px}
+.sec-body{padding:20px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--r-full);font-size:.8rem;font-weight:600;transition:var(--tr);white-space:nowrap}
+.btn-blue{background:var(--royal);color:var(--w);box-shadow:0 2px 6px rgba(26,58,140,.16)}
+.btn-blue:hover{background:var(--royal-d);transform:translateY(-1px)}
+.btn-outline{background:var(--w);color:var(--royal);border:1.5px solid var(--b200)}
+.btn-outline:hover{border-color:var(--royal);background:var(--b50)}
+.btn-green{background:var(--g600);color:var(--w);box-shadow:0 2px 6px rgba(22,163,74,.16)}
+.btn-green:hover{background:var(--g700);transform:translateY(-1px)}
+.btn-red{background:var(--red);color:var(--w)}
+.btn-red:hover{background:var(--red-d);transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.1);color:var(--w);border:1px solid rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-sm{padding:6px 12px;font-size:.74rem}
+.btn-lg{padding:12px 24px;font-size:.9rem}
+
+/* FORM */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgi{margin-bottom:0}
+.fgi.full{grid-column:1/-1}
+.fl{display:block;font-size:.7rem;font-weight:600;color:var(--f600);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+.fl .req{color:var(--red)}
+.fc{width:100%;padding:9px 13px;border:1.5px solid var(--b100);border-radius:var(--r-md);font-size:.84rem;background:var(--w);color:var(--f800);transition:var(--tr)}
+.fc:focus{border-color:var(--royal);box-shadow:0 0 0 3px rgba(37,99,235,.06)}
+.fc::placeholder{color:var(--f400)}
+textarea.fc{resize:vertical;min-height:80px}
+.fh{font-size:.66rem;color:var(--f400);margin-top:2px}
+.fdiv{grid-column:1/-1;border:none;border-top:1.5px solid var(--b50);margin:4px 0}
+.fsec{grid-column:1/-1;font-size:.82rem;font-weight:700;color:var(--royal);display:flex;align-items:center;gap:6px;padding-bottom:3px;border-bottom:2px solid var(--b100)}
+.fsec i{font-size:.72rem;opacity:.7}
+
+/* DATA TABLE */
+.dt-w{overflow-x:auto;margin-top:12px}
+.dt{width:100%;border-collapse:collapse;font-size:.8rem}
+.dt thead th{background:var(--royal);color:var(--w);padding:8px 10px;text-align:left;font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.4px;border:1px solid var(--royal-d);white-space:nowrap}
+.dt tbody td{padding:7px 10px;border:1px solid var(--b100);color:var(--f700);vertical-align:middle}
+.dt tbody tr:nth-child(even){background:var(--b50)}
+.dt tbody tr:hover{background:var(--b100)}
+.dt .tot td{background:var(--royal-d);color:var(--w);font-weight:700;font-size:.82rem;border-color:var(--royal-d)}
+.dt .tot .tv{color:#f0d060;font-size:.84rem}
+.dt .ac{white-space:nowrap;width:56px;text-align:center}
+.dt .sn{width:42px;text-align:center;font-weight:600;color:var(--royal)}
+.dt-empty{text-align:center;padding:28px 14px;color:var(--f400);font-style:italic;font-size:.82rem}
+
+/* UPLOAD */
+.upz{border:2px dashed var(--b200);border-radius:var(--r-lg);padding:24px 16px;text-align:center;cursor:pointer;transition:var(--tr);background:var(--b50);position:relative}
+.upz:hover,.upz.drag{border-color:var(--royal);background:var(--b100)}
+.upz i{font-size:1.6rem;color:var(--royal);margin-bottom:6px;display:block}
+.upz .ut{font-size:.86rem;color:var(--f600);font-weight:500}
+.upz .uh{font-size:.7rem;color:var(--f400);margin-top:2px}
+.upz input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* PHOTO GRID */
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+.ph-c{position:relative;border-radius:var(--r-md);overflow:hidden;border:1.5px solid var(--b100);aspect-ratio:4/3;background:var(--b50);transition:var(--tr)}
+.ph-c:hover{border-color:var(--royal)}
+.ph-c img{width:100%;height:100%;object-fit:cover}
+.ph-del{position:absolute;top:4px;right:4px;background:var(--red);color:var(--w);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.58rem;opacity:0;transition:var(--tr)}
+.ph-c:hover .ph-del{opacity:1}
+.ph-num{position:absolute;top:4px;left:4px;background:var(--royal);color:var(--w);font-size:.56rem;font-weight:700;padding:2px 7px;border-radius:var(--r-full)}
+
+/* POSTER GRID */
+.ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:12px}
+.ps-c{position:relative;border-radius:var(--r-md);overflow:hidden;border:1.5px solid var(--b100);background:var(--b50);transition:var(--tr)}
+.ps-c:hover{border-color:var(--royal);box-shadow:var(--sh-lg)}
+.ps-c img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.ps-info{padding:8px 10px;background:var(--w);border-top:1px solid var(--b100)}
+.ps-title{font-size:.74rem;font-weight:600;color:var(--f800)}
+.ps-del{position:absolute;top:6px;right:6px;background:var(--red);color:var(--w);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.66rem;opacity:0;transition:var(--tr)}
+.ps-c:hover .ps-del{opacity:1}
+
+/* IC/GUEST */
+.ic-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid var(--b50)}
+.ic-row:last-child{border-bottom:none}
+.g-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid var(--b50)}
+.g-row:last-child{border-bottom:none}
+.rm{padding:8px;background:var(--red);color:var(--w);border-radius:var(--r-md);font-size:.68rem;display:flex;align-items:center;justify-content:center;height:34px;transition:var(--tr)}
+.rm:hover{background:var(--red-d)}
+
+/* ADD ROW */
+.add-row{display:flex;gap:8px;align-items:end;flex-wrap:wrap;padding:10px 0;border-top:1.5px solid var(--b100);margin-top:8px}
+.add-row .fgi{flex:1;min-width:100px;margin-bottom:0}
+.add-row .fgi.narrow{flex:.45;min-width:65px}
+
+/* VALIDATION */
+.vc{border-radius:var(--r-md);padding:12px 16px;margin-top:12px}
+.v-ok{background:var(--g50);border:1px solid var(--g200)}
+.v-warn{background:#fffbeb;border:1px solid #fcd34d}
+.v-err{background:#fef2f2;border:1px solid #fecaca}
+.vc h4{font-size:.8rem;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+.vc ul{margin:0;padding-left:16px;font-size:.76rem}
+.vc ul li{margin-bottom:2px}
+
+/* NO EVENT */
+.no-ev{text-align:center;padding:56px 20px}
+.no-ev-ico{width:86px;height:86px;border-radius:50%;background:var(--b50);border:2px solid var(--b100);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.no-ev-ico i{font-size:2rem;color:var(--royal)}
+.no-ev h3{color:var(--f900);margin-bottom:8px;font-size:1.15rem}
+.no-ev p{color:var(--f500);max-width:380px;margin:0 auto 18px;font-size:.88rem}
+
+/* TOAST */
+.toast-box{position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{background:var(--w);border-radius:var(--r-lg);padding:12px 16px;box-shadow:var(--sh-xl);display:flex;align-items:center;gap:10px;min-width:290px;max-width:410px;pointer-events:auto;transform:translateX(130%);transition:transform .4s cubic-bezier(.4,0,.2,1);border:1.5px solid var(--b100)}
+.toast.show{transform:translateX(0)}
+.toast.t-ok{border-color:var(--g200)}.toast.t-err{border-color:#fecaca}.toast.t-w{border-color:#fcd34d}
+.t-i{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;flex-shrink:0}
+.t-ok .t-i{background:var(--g100);color:var(--g600)}.t-err .t-i{background:#fee2e2;color:var(--red-d)}.t-w .t-i{background:#fef3c7;color:#92400e}
+.t-t{flex:1}.t-t strong{display:block;font-size:.78rem;color:var(--f800)}.t-t span{font-size:.7rem;color:var(--f500)}
+.t-x{background:none;color:var(--f400);font-size:.88rem;padding:3px}
+
+/* SPINNER */
+.sp-ov{position:fixed;inset:0;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);z-index:99998;display:none;align-items:center;justify-content:center}
+.sp-ov.on{display:flex}
+.sp-box{background:var(--w);border-radius:var(--r-xl);padding:34px 44px;text-align:center;box-shadow:var(--sh-2xl);border:1.5px solid var(--b100)}
+.sp{width:44px;height:44px;border:4px solid var(--b100);border-top-color:var(--royal);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
+@keyframes spin{100%{transform:rotate(360deg)}}
+.sp-box p{color:var(--f600);font-size:.86rem;font-weight:500}
+
+@media(max-width:1024px){.wrap{flex-direction:column}.sb{width:100%;position:static}.sb-nav{display:flex;flex-wrap:wrap;padding:4px}.sb-item{flex:1;min-width:82px;justify-content:center;text-align:center;border-left:none;border-bottom:3px solid transparent;padding:7px 6px;font-size:.66rem}.sb-item.on{border-bottom-color:var(--royal);border-left-color:transparent}.sb-item i{display:none}.ic-row{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.fg{grid-template-columns:1fr}.nav-c{flex-direction:column;align-items:flex-start}.ic-row{grid-template-columns:1fr}.add-row{flex-direction:column}.add-row .fgi{min-width:100%}}
+@media(max-width:480px){.wrap{padding:10px 8px 60px}.sec-body{padding:14px}.ph-grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}.ps-grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}}
+</style>
+</head>
+<body>
+<div class="toast-box" id="tBox"></div>
+<div class="sp-ov" id="spOv"><div class="sp-box"><div class="sp"></div><p id="spTxt">Loading...</p></div></div>
+
+<header class="logo-bar"><div class="logo-bar-c"><img src="https://res.cloudinary.com/eeui4hil/image/upload/v1784396567/LOGO_SET_-_PRIMARY_COLOR_b1bib7.png" alt="Rotaract District 3206" onerror="this.style.display='none'"></div></header>
+<section class="org-bar"><h1>ROTARACT DISTRICT ORGANISATION</h1><h2>ROTARY INTERNATIONAL DISTRICT 3206</h2><p class="rgn">(COIMBATORE | PALAKKAD)</p></section>
+
+<nav class="nav"><div class="nav-c">
+<div class="nav-l">
+<a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Dashboard</a>
+<span class="ev-title" id="navTitle">Report Builder</span>
+<span class="st-pill st-draft" id="navBadge">DRAFT</span>
+</div>
+<div class="nav-r">
+<select class="fc" id="statusSel" style="width:125px;padding:6px 10px;font-size:.76rem;border-radius:var(--r-full)" onchange="upStatus()">
+<option value="draft">Draft</option><option value="review">Under Review</option><option value="final">Final</option>
+</select>
+<button class="btn btn-green btn-sm" onclick="validateReport()"><i class="fas fa-check-circle"></i> Validate</button>
+<button class="btn btn-outline btn-sm" onclick="goPrev()"><i class="fas fa-eye"></i> Preview</button>
+<button class="btn btn-blue btn-sm" onclick="genDocx()"><i class="fas fa-file-word"></i> DOCX</button>
+</div>
+</div></nav>
+
+<div class="wrap">
+<aside class="sb"><div class="sb-card">
+<div class="sb-top"><h3>Report Sections</h3></div>
+<nav class="sb-nav" id="sbNav">
+<div class="sb-item on" data-s="info" onclick="sw('info')"><i class="fas fa-info-circle"></i> Info</div>
+<div class="sb-item" data-s="ic" onclick="sw('ic')"><i class="fas fa-user-tie"></i> In-charges</div>
+<div class="sb-item" data-s="gs" onclick="sw('gs')"><i class="fas fa-star"></i> Guests</div>
+<div class="sb-item" data-s="ps" onclick="sw('ps')"><i class="fas fa-image"></i> Posters <span class="sb-badge" id="bPs">0</span></div>
+<div class="sb-item" data-s="inaug" onclick="sw('inaug')"><i class="fas fa-bullhorn"></i> Inauguration <span class="sb-badge" id="bI">0</span></div>
+<div class="sb-item" data-s="sched" onclick="sw('sched')"><i class="fas fa-list-ol"></i> Schedule <span class="sb-badge" id="bS">0</span></div>
+<div class="sb-item" data-s="vale" onclick="sw('vale')"><i class="fas fa-award"></i> Valedictory <span class="sb-badge" id="bV">0</span></div>
+<div class="sb-item" data-s="inc" onclick="sw('inc')"><i class="fas fa-arrow-down"></i> Income <span class="sb-badge" id="bIn">0</span></div>
+<div class="sb-item" data-s="exp" onclick="sw('exp')"><i class="fas fa-arrow-up"></i> Expenditure <span class="sb-badge" id="bEx">0</span></div>
+<div class="sb-item" data-s="sp" onclick="sw('sp')"><i class="fas fa-handshake"></i> Sponsorship <span class="sb-badge" id="bSp">0</span></div>
+<div class="sb-item" data-s="pt" onclick="sw('pt')"><i class="fas fa-users"></i> Participants <span class="sb-badge" id="bPt">0</span></div>
+<div class="sb-item" data-s="ph" onclick="sw('ph')"><i class="fas fa-camera"></i> Photos <span class="sb-badge" id="bPh">0</span></div>
+<div class="sb-item" data-s="ex" onclick="sw('ex')"><i class="fas fa-clipboard-check"></i> Export</div>
+</nav>
+<div class="sb-prog"><div class="prog-lbl"><span>Completion</span><span id="progPct">0%</span></div><div class="prog-bg"><div class="prog-fill" id="progBar" style="width:0%"></div></div></div>
+</div></aside>
+
+<div class="content">
+
+<!-- INFO -->
+<div class="panel on" id="p-info"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-info-circle"></i> Event Information</h3><button class="btn btn-ghost btn-sm" onclick="saveInfo()"><i class="fas fa-save"></i> Save</button></div><div class="sec-body">
+<form class="fg" id="infoFrm" autocomplete="off">
+<div class="fsec"><i class="fas fa-tag"></i> Basic Details</div>
+<div class="fgi full"><label class="fl">Event Name <span class="req">*</span></label><input type="text" class="fc" id="fName" required></div>
+<div class="fgi"><label class="fl">Tagline</label><input type="text" class="fc" id="fTag"></div>
+<div class="fgi"><label class="fl">Category</label><select class="fc" id="fCat"><option value="District Event">District Event</option><option value="Club Event">Club Event</option><option value="Joint Event">Joint Event</option><option value="Community Service">Community Service</option><option value="Professional Development">Professional Development</option><option value="Fellowship">Fellowship</option><option value="Fundraiser">Fundraiser</option><option value="Installation">Installation</option><option value="Conference">Conference</option><option value="Other">Other</option></select></div>
+<div class="fgi"><label class="fl">Date <span class="req">*</span></label><input type="date" class="fc" id="fDate" required></div>
+<div class="fgi"><label class="fl">End Date</label><input type="date" class="fc" id="fEndDate"></div>
+<div class="fgi"><label class="fl">Start Time <span class="req">*</span></label><input type="time" class="fc" id="fTime" required></div>
+<div class="fgi"><label class="fl">End Time</label><input type="time" class="fc" id="fEndTime"></div>
+<hr class="fdiv">
+<div class="fsec"><i class="fas fa-map-marker-alt"></i> Venue and Hosts</div>
+<div class="fgi"><label class="fl">Venue <span class="req">*</span></label><input type="text" class="fc" id="fVenue" required></div>
+<div class="fgi"><label class="fl">Address</label><input type="text" class="fc" id="fAddr"></div>
+<div class="fgi full"><label class="fl">Host Club(s)</label><input type="text" class="fc" id="fHosts" placeholder="Comma separated"><span class="fh">Separate with commas</span></div>
+<hr class="fdiv">
+<div class="fsec"><i class="fas fa-user-tie"></i> Guest and Statistics</div>
+<div class="fgi"><label class="fl">Chief Guest</label><input type="text" class="fc" id="fGuest"></div>
+<div class="fgi"><label class="fl">Designation</label><input type="text" class="fc" id="fGD"></div>
+<div class="fgi"><label class="fl">Expected Participants</label><input type="number" class="fc" id="fEP" min="0" value="0"></div>
+<div class="fgi"><label class="fl">Actual Participants</label><input type="number" class="fc" id="fAP" min="0" value="0"></div>
+<div class="fgi"><label class="fl">Number of Clubs</label><input type="number" class="fc" id="fNC" min="0" value="0"></div>
+<div class="fgi"><label class="fl">Report Prepared By</label><input type="text" class="fc" id="fPB"></div>
+<hr class="fdiv">
+<div class="fsec"><i class="fas fa-pen-fancy"></i> Description</div>
+<div class="fgi full"><label class="fl">Event Description <span class="req">*</span></label><textarea class="fc" id="fDesc" rows="10" required placeholder="Detailed description (300+ words recommended)"></textarea></div>
+<div class="fgi full"><label class="fl">Objectives (one per line)</label><textarea class="fc" id="fObj" rows="4"></textarea></div>
+<div class="fgi full"><label class="fl">Outcomes (one per line)</label><textarea class="fc" id="fOut" rows="4"></textarea></div>
+<hr class="fdiv">
+<div class="fsec"><i class="fas fa-clipboard-check"></i> Closing Notes</div>
+<div class="fgi full"><label class="fl">Acknowledgements</label><textarea class="fc" id="fAck" rows="3"></textarea></div>
+<div class="fgi full"><label class="fl">Conclusions</label><textarea class="fc" id="fConc" rows="3"></textarea></div>
+<div class="fgi full"><label class="fl">Other Information</label><textarea class="fc" id="fOth" rows="3"></textarea></div>
+</form>
+</div></div></div>
+
+<!-- INCHARGES -->
+<div class="panel" id="p-ic"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-user-tie"></i> Event In-charges</h3><div class="hdr-acts"><button class="btn btn-ghost btn-sm" onclick="addIC()"><i class="fas fa-plus"></i> Add</button><button class="btn btn-ghost btn-sm" onclick="saveIC()"><i class="fas fa-save"></i> Save</button></div></div><div class="sec-body"><div id="icList"></div><button class="btn btn-outline btn-sm" onclick="addIC()" style="margin-top:8px"><i class="fas fa-plus"></i> Add In-charge</button></div></div></div>
+
+<!-- GUESTS -->
+<div class="panel" id="p-gs"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-star"></i> Special Guests</h3><div class="hdr-acts"><button class="btn btn-ghost btn-sm" onclick="addGuest()"><i class="fas fa-plus"></i> Add</button><button class="btn btn-ghost btn-sm" onclick="saveGuests()"><i class="fas fa-save"></i> Save</button></div></div><div class="sec-body"><div id="gList"></div><button class="btn btn-outline btn-sm" onclick="addGuest()" style="margin-top:8px"><i class="fas fa-plus"></i> Add Guest</button></div></div></div>
+
+<!-- POSTERS -->
+<div class="panel" id="p-ps"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-image"></i> Event Posters</h3><span class="btn btn-ghost btn-sm">Max 4</span></div><div class="sec-body"><div class="upz" id="psZone"><i class="fas fa-cloud-upload-alt"></i><div class="ut">Click or drag poster images</div><div class="uh">PNG, JPG, WEBP -- up to 20MB</div><input type="file" accept="image/*" multiple onchange="upPosters(this.files)" id="psIn"></div><div class="ps-grid" id="psGrid"></div></div></div></div>
+
+<!-- AGENDA INAUGURATION -->
+<div class="panel" id="p-inaug"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-bullhorn"></i> Agenda - Inauguration</h3><div class="hdr-acts"><label class="btn btn-ghost btn-sm" style="cursor:pointer"><i class="fas fa-file-excel"></i> Excel <input type="file" accept=".xlsx,.xls,.csv" onchange="upAgXL('inauguration',this.files)" hidden></label><button class="btn btn-ghost btn-sm" onclick="saveAg('inauguration')"><i class="fas fa-save"></i> Save</button></div></div><div class="sec-body"><div class="dt-w"><table class="dt"><thead><tr><th>S.No</th><th>Time</th><th>Event Agenda</th><th>Actions</th></tr></thead><tbody id="tbI"></tbody></table></div><div class="add-row"><div class="fgi narrow"><label class="fl">S.No</label><input type="number" class="fc" id="aISno" min="1"></div><div class="fgi"><label class="fl">Time</label><input type="text" class="fc" id="aITime" placeholder="09:00 AM - 09:30 AM"></div><div class="fgi"><label class="fl">Agenda</label><input type="text" class="fc" id="aIAg"></div><div class="fgi" style="flex:0"><button class="btn btn-blue btn-sm" onclick="addAg('inauguration')" style="margin-top:18px"><i class="fas fa-plus"></i></button></div></div></div></div></div>
+
+<!-- AGENDA SCHEDULE -->
+<div class="panel" id="p-sched"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-list-ol"></i> Agenda - Schedule</h3><div class="hdr-acts"><label class="btn btn-ghost btn-sm" style="cursor:pointer"><i class="fas fa-file-excel"></i> Excel <input type="file" accept=".xlsx,.xls,.csv" onchange="upAgXL('event_schedule',this.files)" hidden></label><button class="btn btn-ghost btn-sm" onclick="saveAg('event_schedule')"><i class="fas fa-save"></i> Save</button></div></div><div class="sec-body"><div class="dt-w"><table class="dt"><thead><tr><th>S.No</th><th>Time</th><th>Event Agenda</th><th>Actions</th></tr></thead><tbody id="tbS"></tbody></table></div><div class="add-row"><div class="fgi narrow"><label class="fl">S.No</label><input type="number" class="fc" id="aSSno" min="1"></div><div class="fgi"><label class="fl">Time</label><input type="text" class="fc" id="aSTime"></div><div class="fgi"><label class="fl">Agenda</label><input type="text" class="fc" id="aSAg"></div><div class="fgi" style="flex:0"><button class="btn btn-blue btn-sm" onclick="addAg('event_schedule')" style="margin-top:18px"><i class="fas fa-plus"></i></button></div></div></div></div></div>
+
+<!-- AGENDA VALEDICTORY -->
+<div class="panel" id="p-vale"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-award"></i> Agenda - Valedictory</h3><div class="hdr-acts"><label class="btn btn-ghost btn-sm" style="cursor:pointer"><i class="fas fa-file-excel"></i> Excel <input type="file" accept=".xlsx,.xls,.csv" onchange="upAgXL('valedictory',this.files)" hidden></label><button class="btn btn-ghost btn-sm" onclick="saveAg('valedictory')"><i class="fas fa-save"></i> Save</button></div></div><div class="sec-body"><div class="dt-w"><table class="dt"><thead><tr><th>S.No</th><th>Time</th><th>Event Agenda</th><th>Actions</th></tr></thead><tbody id="tbV"></tbody></table></div><div class="add-row"><div class="fgi narrow"><label class="fl">S.No</label><input type="number" class="fc" id="aVSno" min="1"></div><div class="fgi"><label class="fl">Time</label><input type="text" class="fc" id="aVTime"></div><div class="fgi"><label class="fl">Agenda</label><input type="text" class="fc" id="aVAg"></div><div class="fgi" style="flex:0"><button class="btn btn-blue btn-sm" onclick="addAg('valedictory')" style="margin-top:18px"><i class="fas fa-plus"></i></button></div></div></div></div></div>
+
+<!-- INCOME -->
+<div class="panel" id="p-inc"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-arrow-down"></i> Income</h3><div class="hdr-acts"><label class="btn btn-ghost btn-sm" style="cursor:pointer"><i class="fas fa-file-excel"></i> Excel <input type="file" accept=".xlsx,.xls,.csv" onchange="upFinXL('income',this.files)" hidden></label><button class="btn btn-ghost btn-sm" onclick="saveFin('income')"><i class="fas fa-save"></i> Save</button></div></div><div class="sec-body"><div class="dt-w"><table class="dt"><thead><tr><th>S.No</th><th>Particular</th><th style="text-align:right">Amount (Rs.)</th><th>Actions</th></tr></thead><tbody id="tbIn"></tbody><tfoot><tr class="tot"><td colspan="2" style="text-align:right">TOTAL INCOME</td><td class="tv" style="text-align:right" id="incTot">Rs. 0.00</td><td></td></tr></tfoot></table></div><div class="add-row"><div class="fgi narrow"><label class="fl">S.No</label><input type="number" class="fc" id="aInSno" min="1"></div><div class="fgi"><label class="fl">Particular</label><input type="text" class="fc" id="aInPt"></div><div class="fgi narrow"><label class="fl">Amount</label><input type="number" class="fc" id="aInAmt" min="0" step="0.01"></div><div class="fgi" style="flex:0"><button class="btn btn-blue btn-sm" onclick="addFin('income')" style="margin-top:18px"><i class="fas fa-plus"></i></button></div></div></div></div></div>
+
+<!-- EXPENDITURE -->
+<div class="panel" id="p-exp"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-arrow-up"></i> Expenditure</h3><div class="hdr-acts"><label class="btn btn-ghost btn-sm" style="cursor:pointer"><i class="fas fa-file-excel"></i> Excel <input type="file" accept=".xlsx,.xls,.csv" onchange="upFinXL('expenditure',this.files)" hidden></label><button class="btn btn-ghost btn-sm" onclick="saveFin('expenditure')"><i class="fas fa-save"></i> Save</button></div></div><div class="sec-body"><div class="dt-w"><table class="dt"><thead><tr><th>S.No</th><th>Particular</th><th style="text-align:right">Amount (Rs.)</th><th>Actions</th></tr></thead><tbody id="tbEx"></tbody><tfoot><tr class="tot"><td colspan="2" style="text-align:right">TOTAL EXPENDITURE</td><td class="tv" style="text-align:right" id="expTot">Rs. 0.00</td><td></td></tr></tfoot></table></div><div class="add-row"><div class="fgi narrow"><label class="fl">S.No</label><input type="number" class="fc" id="aExSno" min="1"></div><div class="fgi"><label class="fl">Particular</label><input type="text" class="fc" id="aExPt"></div><div class="fgi narrow"><label class="fl">Amount</label><input type="number" class="fc" id="aExAmt" min="0" step="0.01"></div><div class="fgi" style="flex:0"><button class="btn btn-blue btn-sm" onclick="addFin('expenditure')" style="margin-top:18px"><i class="fas fa-plus"></i></button></div></div></div></div></div>
+
+<!-- SPONSORSHIP -->
+<div class="panel" id="p-sp"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-handshake"></i> Sponsorship</h3><div class="hdr-acts"><label class="btn btn-ghost btn-sm" style="cursor:pointer"><i class="fas fa-file-excel"></i> Excel <input type="file" accept=".xlsx,.xls,.csv" onchange="upSpXL(this.files)" hidden></label><button class="btn btn-ghost btn-sm" onclick="saveSp()"><i class="fas fa-save"></i> Save</button></div></div><div class="sec-body"><div class="dt-w"><table class="dt"><thead><tr><th>S.No</th><th>Sponsor Name</th><th style="text-align:right">Amount (Rs.)</th><th>Actions</th></tr></thead><tbody id="tbSp"></tbody><tfoot><tr class="tot"><td colspan="2" style="text-align:right">TOTAL SPONSORSHIP</td><td class="tv" style="text-align:right" id="spTot">Rs. 0.00</td><td></td></tr></tfoot></table></div><div class="add-row"><div class="fgi narrow"><label class="fl">S.No</label><input type="number" class="fc" id="aSpSno" min="1"></div><div class="fgi"><label class="fl">Sponsor Name</label><input type="text" class="fc" id="aSpNm"></div><div class="fgi narrow"><label class="fl">Amount</label><input type="number" class="fc" id="aSpAmt" min="0" step="0.01"></div><div class="fgi" style="flex:0"><button class="btn btn-blue btn-sm" onclick="addSp()" style="margin-top:18px"><i class="fas fa-plus"></i></button></div></div></div></div></div>
+
+<!-- PARTICIPANTS -->
+<div class="panel" id="p-pt"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-users"></i> Participants</h3><div class="hdr-acts"><label class="btn btn-ghost btn-sm" style="cursor:pointer"><i class="fas fa-file-excel"></i> Excel <input type="file" accept=".xlsx,.xls,.csv" onchange="upPtXL(this.files)" hidden></label><button class="btn btn-ghost btn-sm" onclick="savePt()"><i class="fas fa-save"></i> Save</button></div></div><div class="sec-body"><div class="dt-w"><table class="dt"><thead><tr><th>S.No</th><th>Name</th><th>Club</th><th>Portfolio</th><th>Actions</th></tr></thead><tbody id="tbPt"></tbody></table></div><div class="add-row"><div class="fgi narrow"><label class="fl">S.No</label><input type="number" class="fc" id="aPtSno" min="1"></div><div class="fgi"><label class="fl">Name</label><input type="text" class="fc" id="aPtNm"></div><div class="fgi"><label class="fl">Club</label><input type="text" class="fc" id="aPtCl"></div><div class="fgi"><label class="fl">Portfolio</label><input type="text" class="fc" id="aPtPf"></div><div class="fgi" style="flex:0"><button class="btn btn-blue btn-sm" onclick="addPt()" style="margin-top:18px"><i class="fas fa-plus"></i></button></div></div></div></div></div>
+
+<!-- PHOTOS -->
+<div class="panel" id="p-ph"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-camera"></i> Photographs</h3><span class="btn btn-ghost btn-sm">10-20 recommended</span></div><div class="sec-body"><div class="upz" id="phZone"><i class="fas fa-cloud-upload-alt"></i><div class="ut">Click or drag photographs</div><div class="uh">PNG, JPG, WEBP -- up to 10MB -- Max 20</div><input type="file" accept="image/*" multiple onchange="upPhotos(this.files)" id="phIn"></div><div class="ph-grid" id="phGrid"></div></div></div></div>
+
+<!-- EXPORT -->
+<div class="panel" id="p-ex"><div class="sec"><div class="sec-hdr"><h3><i class="fas fa-clipboard-check"></i> Validate and Export</h3></div><div class="sec-body"><div style="text-align:center;padding:16px 0"><p style="color:var(--f500);margin-bottom:16px;font-size:.88rem">Validate completeness and download the formatted .docx report.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn btn-outline btn-lg" onclick="validateReport()"><i class="fas fa-check-circle"></i> Validate</button><button class="btn btn-green btn-lg" onclick="genDocx()"><i class="fas fa-file-word"></i> Download .DOCX</button></div></div><div id="vRes"></div></div></div></div>
+
+</div></div>
+
+<script>
+var SB='https://ryzngiauqxosdjopherr.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ5em5naWF1cXhvc2Rqb3BoZXJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjM5NjgsImV4cCI6MjA5OTkzOTk2OH0.RxBUNsogwx2HB81_smGZGc-SR6A0ENkmKQ_LWQ3lUjo',
+R=SB+'/rest/v1',F=SB+'/functions/v1',ST=SB+'/storage/v1',
+H={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=representation'};
+var eId=null,eData={},ag={inauguration:[],event_schedule:[],valedictory:[]},lIn=[],lEx=[],lSp=[],lPt=[],lPs=[],lPh=[],lIC=[],lG=[];
+
+document.addEventListener('DOMContentLoaded',function(){var p=new URLSearchParams(window.location.search);eId=p.get('id');if(!eId||eId==='null'||eId==='undefined'||!eId.trim()){eId=null;showNoEv();return}loadAll();setupDrag()});
+
+function showNoEv(){document.getElementById('navTitle').textContent='No Event Selected';document.querySelector('.content').innerHTML='<div class="sec"><div class="sec-hdr"><h3><i class="fas fa-exclamation-circle"></i> No Event</h3></div><div class="sec-body"><div class="no-ev"><div class="no-ev-ico"><i class="fas fa-folder-open"></i></div><h3>No Event Selected</h3><p>Select an event from the dashboard or create a new one.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="index.html" class="btn btn-blue btn-lg"><i class="fas fa-arrow-left"></i> Dashboard</a><button class="btn btn-green btn-lg" onclick="createAndGo()"><i class="fas fa-plus"></i> Create Event</button></div></div></div></div>'}
+
+async function createAndGo(){spin('Creating...');try{var r=await api('POST','/events',{event_name:'Untitled Event - '+new Date().toLocaleDateString('en-IN'),event_date:new Date().toISOString().split('T')[0],event_time:'09:00',event_venue:'TBD',event_description:'To be added.',report_status:'draft'});if(r&&r.length){toast('ok','Created','Redirecting...');setTimeout(function(){location.href='form.html?id='+encodeURIComponent(r[0].id)},600)}else throw new Error('Failed')}catch(err){unspin();toast('err','Error',err.message)}}
+
+function goPrev(){if(eId)location.href='preview.html?id='+encodeURIComponent(eId)}
+
+async function api(m,p,b){var o={method:m,headers:Object.assign({},H)};if(b)o.body=JSON.stringify(b);if(m==='DELETE')o.headers['Prefer']='return=minimal';var r=await fetch(R+p,o);if(!r.ok){var e=await r.json().catch(function(){return{}});throw new Error(e.message||e.details||'Error '+r.status)}if(m==='DELETE')return true;return r.json()}
+async function rpc(fn,p){return api('POST','/rpc/'+fn,p||{})}
+async function upFile(bucket,path,file){var r=await fetch(ST+'/object/'+bucket+'/'+path,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':file.type,'x-upsert':'true'},body:file});if(!r.ok)throw new Error('Upload failed');return ST+'/object/public/'+bucket+'/'+path}
+
+async function loadAll(){spin('Loading...');try{var ev=await api('GET','/events?id=eq.'+eId);if(!ev||!ev.length)throw new Error('Not found');eData=ev[0];document.getElementById('navTitle').textContent=eData.event_name;updBadge(eData.report_status);document.getElementById('statusSel').value=eData.report_status||'draft';fillForm();lIC=eData.event_incharges||[];lG=eData.special_guests||[];renderIC();renderG();
+var[ps,agi,inc,ex,sp,pt,ph]=await Promise.all([api('GET','/event_posters?event_id=eq.'+eId+'&order=display_order.asc'),api('GET','/event_agenda?event_id=eq.'+eId+'&order=sno.asc'),api('GET','/event_income?event_id=eq.'+eId+'&order=sno.asc'),api('GET','/event_expenditure?event_id=eq.'+eId+'&order=sno.asc'),api('GET','/event_sponsorship?event_id=eq.'+eId+'&order=sno.asc'),api('GET','/event_participants?event_id=eq.'+eId+'&order=sno.asc'),api('GET','/event_photos?event_id=eq.'+eId+'&order=display_order.asc')]);
+lPs=ps||[];ag.inauguration=(agi||[]).filter(function(a){return a.session_type==='inauguration'});ag.event_schedule=(agi||[]).filter(function(a){return a.session_type==='event_schedule'});ag.valedictory=(agi||[]).filter(function(a){return a.session_type==='valedictory'});lIn=inc||[];lEx=ex||[];lSp=sp||[];lPt=pt||[];lPh=ph||[];
+renderPs();renderAg('inauguration');renderAg('event_schedule');renderAg('valedictory');renderFin('income');renderFin('expenditure');renderSp();renderPt();renderPh();updBadges();updProg();toast('ok','Loaded','All data loaded')}catch(err){toast('err','Error',err.message)}finally{unspin()}}
+
+function fillForm(){var e=eData;document.getElementById('fName').value=e.event_name||'';document.getElementById('fTag').value=e.event_tagline||'';document.getElementById('fCat').value=e.event_category||'District Event';document.getElementById('fDate').value=e.event_date||'';document.getElementById('fEndDate').value=e.event_end_date||'';document.getElementById('fTime').value=e.event_time||'';document.getElementById('fEndTime').value=e.event_end_time||'';document.getElementById('fVenue').value=e.event_venue||'';document.getElementById('fAddr').value=e.event_venue_address||'';document.getElementById('fHosts').value=(e.host_clubs||[]).join(', ');document.getElementById('fGuest').value=e.chief_guest||'';document.getElementById('fGD').value=e.chief_guest_designation||'';document.getElementById('fEP').value=e.expected_participants||0;document.getElementById('fAP').value=e.actual_participants||0;document.getElementById('fNC').value=e.number_of_clubs||0;document.getElementById('fPB').value=e.report_prepared_by||'';document.getElementById('fDesc').value=e.event_description||'';document.getElementById('fObj').value=(e.event_objectives||[]).join('\n');document.getElementById('fOut').value=(e.event_outcomes||[]).join('\n');document.getElementById('fAck').value=e.acknowledgements||'';document.getElementById('fConc').value=e.conclusions||'';document.getElementById('fOth').value=e.any_other_information||''}
+
+async function saveInfo(){var hc=document.getElementById('fHosts').value,obj=document.getElementById('fObj').value,out=document.getElementById('fOut').value;var d={event_name:document.getElementById('fName').value.trim(),event_tagline:document.getElementById('fTag').value.trim()||null,event_category:document.getElementById('fCat').value,event_date:document.getElementById('fDate').value,event_end_date:document.getElementById('fEndDate').value||null,event_time:document.getElementById('fTime').value,event_end_time:document.getElementById('fEndTime').value||null,event_venue:document.getElementById('fVenue').value.trim(),event_venue_address:document.getElementById('fAddr').value.trim()||null,host_clubs:hc?hc.split(',').map(function(c){return c.trim()}).filter(function(c){return c}):[],chief_guest:document.getElementById('fGuest').value.trim()||null,chief_guest_designation:document.getElementById('fGD').value.trim()||null,expected_participants:parseInt(document.getElementById('fEP').value)||0,actual_participants:parseInt(document.getElementById('fAP').value)||0,number_of_clubs:parseInt(document.getElementById('fNC').value)||0,report_prepared_by:document.getElementById('fPB').value.trim()||null,event_description:document.getElementById('fDesc').value.trim(),event_objectives:obj?obj.split('\n').map(function(o){return o.trim()}).filter(function(o){return o}):[],event_outcomes:out?out.split('\n').map(function(o){return o.trim()}).filter(function(o){return o}):[],acknowledgements:document.getElementById('fAck').value.trim()||null,conclusions:document.getElementById('fConc').value.trim()||null,any_other_information:document.getElementById('fOth').value.trim()||null};if(!d.event_name||!d.event_date||!d.event_time||!d.event_venue){toast('warn','Missing','Fill required fields');return}spin('Saving...');try{await api('PATCH','/events?id=eq.'+eId,d);eData=Object.assign(eData,d);document.getElementById('navTitle').textContent=d.event_name;toast('ok','Saved','Info updated');updProg()}catch(err){toast('err','Error',err.message)}finally{unspin()}}
+
+function renderIC(){var c=document.getElementById('icList');if(!lIC.length){c.innerHTML='<p class="dt-empty">No in-charges yet.</p>';return}c.innerHTML=lIC.map(function(ic,i){return '<div class="ic-row"><div class="fgi"><label class="fl">Name</label><input type="text" class="fc" value="'+esc(ic.name||'')+'" onchange="lIC['+i+'].name=this.value"></div><div class="fgi"><label class="fl">Role</label><input type="text" class="fc" value="'+esc(ic.role||'')+'" onchange="lIC['+i+'].role=this.value"></div><div class="fgi"><label class="fl">Club</label><input type="text" class="fc" value="'+esc(ic.club||'')+'" onchange="lIC['+i+'].club=this.value"></div><div class="fgi"><label class="fl">Contact</label><input type="text" class="fc" value="'+esc(ic.contact||'')+'" onchange="lIC['+i+'].contact=this.value"></div><button class="rm" onclick="lIC.splice('+i+',1);renderIC()"><i class="fas fa-times"></i></button></div>'}).join('')}
+function addIC(){lIC.push({name:'',role:'',club:'',contact:''});renderIC()}
+async function saveIC(){spin('Saving...');try{await api('PATCH','/events?id=eq.'+eId,{event_incharges:lIC});toast('ok','Saved','In-charges updated')}catch(err){toast('err','Error',err.message)}finally{unspin()}}
+
+function renderG(){var c=document.getElementById('gList');if(!lG.length){c.innerHTML='<p class="dt-empty">No guests yet.</p>';return}c.innerHTML=lG.map(function(g,i){return '<div class="g-row"><div class="fgi"><label class="fl">Name</label><input type="text" class="fc" value="'+esc(g.name||'')+'" onchange="lG['+i+'].name=this.value"></div><div class="fgi"><label class="fl">Designation</label><input type="text" class="fc" value="'+esc(g.designation||'')+'" onchange="lG['+i+'].designation=this.value"></div><button class="rm" onclick="lG.splice('+i+',1);renderG()"><i class="fas fa-times"></i></button></div>'}).join('')}
+function addGuest(){lG.push({name:'',designation:''});renderG()}
+async function saveGuests(){spin('Saving...');try{await api('PATCH','/events?id=eq.'+eId,{special_guests:lG});toast('ok','Saved','Guests updated')}catch(err){toast('err','Error',err.message)}finally{unspin()}}
+
+function sw(s){document.querySelectorAll('.sb-item').forEach(function(el){el.classList.toggle('on',el.dataset.s===s)});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+s)})}
+
+function agTb(t){return t==='inauguration'?'tbI':t==='event_schedule'?'tbS':'tbV'}
+function renderAg(t){var tb=document.getElementById(agTb(t));var items=ag[t]||[];if(!items.length){tb.innerHTML='<tr><td colspan="4" class="dt-empty">No items. Add or upload Excel.</td></tr>';return}tb.innerHTML=items.map(function(a,i){return '<tr><td class="sn">'+a.sno+'</td><td>'+esc(a.time_slot||'')+'</td><td>'+esc(a.agenda_item||'')+'</td><td class="ac"><button class="btn btn-red btn-sm" style="border-radius:var(--r-md)" onclick="rmAg(\''+t+'\','+i+')"><i class="fas fa-trash-alt"></i></button></td></tr>'}).join('')}
+function addAg(t){var px=t==='inauguration'?'I':t==='event_schedule'?'S':'V';var sno=parseInt(document.getElementById('a'+px+'Sno').value)||(ag[t].length+1);var time=document.getElementById('a'+px+'Time').value.trim();var agenda=document.getElementById('a'+px+'Ag').value.trim();if(!agenda){toast('warn','Missing','Agenda required');return}ag[t].push({sno:sno,time_slot:time,agenda_item:agenda});ag[t].sort(function(a,b){return a.sno-b.sno});renderAg(t);document.getElementById('a'+px+'Sno').value='';document.getElementById('a'+px+'Time').value='';document.getElementById('a'+px+'Ag').value='';updBadges()}
+function rmAg(t,i){ag[t].splice(i,1);renderAg(t);updBadges()}
+async function saveAg(t){spin('Saving...');try{await rpc('upsert_agenda_items',{p_event_id:eId,p_session_type:t,p_items:ag[t].map(function(a){return{sno:a.sno,time_slot:a.time_slot,agenda_item:a.agenda_item}})});toast('ok','Saved','Agenda saved');updProg()}catch(err){toast('err','Error',err.message)}finally{unspin()}}
+function upAgXL(t,files){if(!files||!files.length)return;var reader=new FileReader();reader.onload=function(e){try{var wb=XLSX.read(e.target.result,{type:'binary'});var ws=wb.Sheets[wb.SheetNames[0]];var data=XLSX.utils.sheet_to_json(ws,{defval:''});ag[t]=data.map(function(r,i){return{sno:parseInt(r['S.No']||r['sno']||r['Sno']||(i+1)),time_slot:String(r['Time']||r['time']||r['Time Slot']||r['time_slot']||''),agenda_item:String(r['Agenda']||r['agenda']||r['Event Agenda']||r['agenda_item']||r['Description']||'')}}).filter(function(a){return a.agenda_item});renderAg(t);updBadges();toast('ok','Loaded',ag[t].length+' items')}catch(err){toast('err','Error',err.message)}};reader.readAsBinaryString(files[0])}
+
+function gFL(t){return t==='income'?lIn:lEx}function sFL(t,d){if(t==='income')lIn=d;else lEx=d}
+function renderFin(t){var tb=document.getElementById('tb'+(t==='income'?'In':'Ex'));var items=gFL(t);var tid=t==='income'?'incTot':'expTot';if(!items.length){tb.innerHTML='<tr><td colspan="4" class="dt-empty">No items.</td></tr>';document.getElementById(tid).textContent='Rs. 0.00';return}var tot=0;tb.innerHTML=items.map(function(it,i){tot+=parseFloat(it.amount_rs)||0;return '<tr><td class="sn">'+it.sno+'</td><td>'+esc(it.particular||'')+'</td><td style="text-align:right">Rs. '+fmtN(it.amount_rs)+'</td><td class="ac"><button class="btn btn-red btn-sm" style="border-radius:var(--r-md)" onclick="rmFin(\''+t+'\','+i+')"><i class="fas fa-trash-alt"></i></button></td></tr>'}).join('');document.getElementById(tid).textContent='Rs. '+fmtN(tot)}
+function addFin(t){var px=t==='income'?'In':'Ex';var items=gFL(t);var sno=parseInt(document.getElementById('a'+px+'Sno').value)||(items.length+1);var pt=document.getElementById('a'+px+'Pt').value.trim();var amt=parseFloat(document.getElementById('a'+px+'Amt').value)||0;if(!pt){toast('warn','Missing','Particular required');return}items.push({sno:sno,particular:pt,amount_rs:amt});items.sort(function(a,b){return a.sno-b.sno});sFL(t,items);renderFin(t);document.getElementById('a'+px+'Sno').value='';document.getElementById('a'+px+'Pt').value='';document.getElementById('a'+px+'Amt').value='';updBadges()}
+function rmFin(t,i){var items=gFL(t);items.splice(i,1);sFL(t,items);renderFin(t);updBadges()}
+async function saveFin(t){spin('Saving...');try{await rpc(t==='income'?'upsert_income_items':'upsert_expenditure_items',{p_event_id:eId,p_items:gFL(t).map(function(i){return{sno:i.sno,particular:i.particular,amount_rs:String(i.amount_rs)}})});toast('ok','Saved',t+' saved');updProg()}catch(err){toast('err','Error',err.message)}finally{unspin()}}
+function upFinXL(t,files){if(!files||!files.length)return;var reader=new FileReader();reader.onload=function(e){try{var wb=XLSX.read(e.target.result,{type:'binary'});var ws=wb.Sheets[wb.SheetNames[0]];var data=XLSX.utils.sheet_to_json(ws,{defval:''});sFL(t,data.map(function(r,i){return{sno:parseInt(r['S.No']||r['sno']||(i+1)),particular:String(r['Particular']||r['particular']||r['Particulars']||r['Description']||''),amount_rs:parseFloat(r['Amount']||r['amount']||r['Amount (in Rs.)']||r['amount_rs']||0)}}).filter(function(i){return i.particular}));renderFin(t);updBadges();toast('ok','Loaded',gFL(t).length+' items')}catch(err){toast('err','Error',err.message)}};reader.readAsBinaryString(files[0])}
+
+function renderSp(){var tb=document.getElementById('tbSp');if(!lSp.length){tb.innerHTML='<tr><td colspan="4" class="dt-empty">No sponsors.</td></tr>';document.getElementById('spTot').textContent='Rs. 0.00';return}var tot=0;tb.innerHTML=lSp.map(function(s,i){tot+=parseFloat(s.sponsor_amount)||0;return '<tr><td class="sn">'+s.sno+'</td><td>'+esc(s.sponsor_name||'')+'</td><td style="text-align:right">Rs. '+fmtN(s.sponsor_amount)+'</td><td class="ac"><button class="btn btn-red btn-sm" style="border-radius:var(--r-md)" onclick="rmSp('+i+')"><i class="fas fa-trash-alt"></i></button></td></tr>'}).join('');document.getElementById('spTot').textContent='Rs. '+fmtN(tot)}
+function addSp(){var sno=parseInt(document.getElementById('aSpSno').value)||(lSp.length+1);var nm=document.getElementById('aSpNm').value.trim();var amt=parseFloat(document.getElementById('aSpAmt').value)||0;if(!nm){toast('warn','Missing','Name required');return}lSp.push({sno:sno,sponsor_name:nm,sponsor_amount:amt,sponsor_type:'cash'});lSp.sort(function(a,b){return a.sno-b.sno});renderSp();document.getElementById('aSpSno').value='';document.getElementById('aSpNm').value='';document.getElementById('aSpAmt').value='';updBadges()}
+function rmSp(i){lSp.splice(i,1);renderSp();updBadges()}
+async function saveSp(){spin('Saving...');try{await rpc('upsert_sponsorship_items',{p_event_id:eId,p_items:lSp.map(function(s){return{sno:s.sno,sponsor_name:s.sponsor_name,sponsor_amount:String(s.sponsor_amount),sponsor_type:'cash'}})});toast('ok','Saved','Sponsorship saved');updProg()}catch(err){toast('err','Error',err.message)}finally{unspin()}}
+function upSpXL(files){if(!files||!files.length)return;var reader=new FileReader();reader.onload=function(e){try{var wb=XLSX.read(e.target.result,{type:'binary'});var ws=wb.Sheets[wb.SheetNames[0]];var data=XLSX.utils.sheet_to_json(ws,{defval:''});lSp=data.map(function(r,i){return{sno:parseInt(r['S.No']||r['sno']||(i+1)),sponsor_name:String(r['Sponsor Name']||r['sponsor_name']||r['Name']||''),sponsor_amount:parseFloat(r['Sponsor Amount']||r['sponsor_amount']||r['Amount']||0),sponsor_type:'cash'}}).filter(function(s){return s.sponsor_name});renderSp();updBadges();toast('ok','Loaded',lSp.length+' sponsors')}catch(err){toast('err','Error',err.message)}};reader.readAsBinaryString(files[0])}
+
+function renderPt(){var tb=document.getElementById('tbPt');if(!lPt.length){tb.innerHTML='<tr><td colspan="5" class="dt-empty">No participants.</td></tr>';return}tb.innerHTML=lPt.map(function(p,i){return '<tr><td class="sn">'+p.sno+'</td><td>'+esc(p.participant_name||'')+'</td><td>'+esc(p.club_name||'')+'</td><td>'+esc(p.portfolio||'')+'</td><td class="ac"><button class="btn btn-red btn-sm" style="border-radius:var(--r-md)" onclick="rmPt('+i+')"><i class="fas fa-trash-alt"></i></button></td></tr>'}).join('')}
+function addPt(){var sno=parseInt(document.getElementById('aPtSno').value)||(lPt.length+1);var nm=document.getElementById('aPtNm').value.trim();var cl=document.getElementById('aPtCl').value.trim();var pf=document.getElementById('aPtPf').value.trim();if(!nm){toast('warn','Missing','Name required');return}lPt.push({sno:sno,participant_name:nm,club_name:cl,portfolio:pf});lPt.sort(function(a,b){return a.sno-b.sno});renderPt();document.getElementById('aPtSno').value='';document.getElementById('aPtNm').value='';document.getElementById('aPtCl').value='';document.getElementById('aPtPf').value='';updBadges()}
+function rmPt(i){lPt.splice(i,1);renderPt();updBadges()}
+async function savePt(){spin('Saving...');try{await rpc('upsert_participants',{p_event_id:eId,p_items:lPt.map(function(p){return{sno:p.sno,participant_name:p.participant_name,club_name:p.club_name,portfolio:p.portfolio||null}})});toast('ok','Saved','Participants saved ('+lPt.length+')');updProg()}catch(err){toast('err','Error',err.message)}finally{unspin()}}
+function upPtXL(files){if(!files||!files.length)return;var reader=new FileReader();reader.onload=function(e){try{var wb=XLSX.read(e.target.result,{type:'binary'});var ws=wb.Sheets[wb.SheetNames[0]];var data=XLSX.utils.sheet_to_json(ws,{defval:''});lPt=data.map(function(r,i){return{sno:parseInt(r['S.No']||r['sno']||(i+1)),participant_name:String(r['Name']||r['name']||r['Participant Name']||''),club_name:String(r['Club']||r['club']||r['Club Name']||''),portfolio:String(r['Portfolio']||r['portfolio']||r['Role']||'')}}).filter(function(p){return p.participant_name});renderPt();updBadges();toast('ok','Loaded',lPt.length+' participants')}catch(err){toast('err','Error',err.message)}};reader.readAsBinaryString(files[0])}
+
+async function upPosters(files){if(!files||!files.length)return;spin('Uploading posters...');try{for(var i=0;i<files.length&&lPs.length<6;i++){var f=files[i];var path=eId+'/poster_'+Date.now()+'_'+i+'.'+f.name.split('.').pop();var url=await upFile('event-posters',path,f);var r=await api('POST','/event_posters',{event_id:eId,poster_title:f.name.replace(/\.[^.]+$/,''),poster_url:url,storage_path:path,display_order:lPs.length});if(r&&r.length)lPs.push(r[0])}renderPs();updBadges();toast('ok','Uploaded','Posters uploaded')}catch(err){toast('err','Error',err.message)}finally{unspin();document.getElementById('psIn').value=''}}
+function renderPs(){var g=document.getElementById('psGrid');if(!lPs.length){g.innerHTML='';return}g.innerHTML=lPs.map(function(p,i){return '<div class="ps-c"><img src="'+p.poster_url+'" alt="'+esc(p.poster_title||'Poster')+'" loading="lazy"><div class="ps-info"><div class="ps-title">'+esc(p.poster_title||'Poster '+(i+1))+'</div></div><button class="ps-del" onclick="delPs(\''+p.id+'\','+i+')"><i class="fas fa-times"></i></button></div>'}).join('')}
+async function delPs(id,idx){spin('Removing...');try{await api('DELETE','/event_posters?id=eq.'+id);lPs.splice(idx,1);renderPs();updBadges();toast('ok','Removed','Poster removed')}catch(err){toast('err','Error',err.message)}finally{unspin()}}
+
+async function upPhotos(files){if(!files||!files.length)return;spin('Uploading...');try{for(var i=0;i<files.length&&lPh.length<20;i++){var f=files[i];var path=eId+'/photo_'+Date.now()+'_'+i+'.'+f.name.split('.').pop();var url=await upFile('event-photos',path,f);var r=await api('POST','/event_photos',{event_id:eId,photo_url:url,storage_path:path,display_order:lPh.length,photo_category:'general'});if(r&&r.length)lPh.push(r[0])}renderPh();updBadges();toast('ok','Uploaded',files.length+' photo(s)')}catch(err){toast('err','Error',err.message)}finally{unspin();document.getElementById('phIn').value=''}}
+function renderPh(){var g=document.getElementById('phGrid');if(!lPh.length){g.innerHTML='';return}g.innerHTML=lPh.map(function(p,i){return '<div class="ph-c"><span class="ph-num">'+(i+1)+'</span><img src="'+p.photo_url+'" alt="Photo" loading="lazy"><button class="ph-del" onclick="delPh(\''+p.id+'\','+i+')"><i class="fas fa-times"></i></button></div>'}).join('')}
+async function delPh(id,idx){spin('Removing...');try{await api('DELETE','/event_photos?id=eq.'+id);lPh.splice(idx,1);renderPh();updBadges();toast('ok','Removed','Photo removed')}catch(err){toast('err','Error',err.message)}finally{unspin()}}
+
+function setupDrag(){['psZone','phZone'].forEach(function(zid){var z=document.getElementById(zid);if(!z)return;['dragenter','dragover'].forEach(function(ev){z.addEventListener(ev,function(e){e.preventDefault();z.classList.add('drag')})});['dragleave','drop'].forEach(function(ev){z.addEventListener(ev,function(e){e.preventDefault();z.classList.remove('drag')})});z.addEventListener('drop',function(e){var f=e.dataTransfer.files;if(zid==='psZone')upPosters(f);else upPhotos(f)})})}
+
+async function upStatus(){var st=document.getElementById('statusSel').value;spin('Updating...');try{await api('PATCH','/events?id=eq.'+eId,{report_status:st});eData.report_status=st;updBadge(st);toast('ok','Updated','Status: '+st.toUpperCase())}catch(err){toast('err','Error',err.message)}finally{unspin()}}
+function updBadge(st){var b=document.getElementById('navBadge');b.textContent=(st||'draft').toUpperCase();b.className='st-pill st-'+(st||'draft')}
+
+async function validateReport(){spin('Validating...');try{var r=await rpc('validate_event_report',{p_event_id:eId});var c=document.getElementById('vRes');var h='';if(r.valid)h+='<div class="vc v-ok"><h4><i class="fas fa-check-circle" style="color:var(--g600)"></i> Valid (Score: '+r.completeness_score+'%)</h4><p style="font-size:.78rem;color:var(--g700)">All required fields present.</p></div>';else h+='<div class="vc v-err"><h4><i class="fas fa-times-circle" style="color:var(--red)"></i> Errors</h4><ul>'+(r.errors||[]).map(function(e){return '<li>'+e+'</li>'}).join('')+'</ul></div>';if(r.warnings&&r.warnings.length)h+='<div class="vc v-warn"><h4><i class="fas fa-exclamation-triangle" style="color:#92400e"></i> Warnings ('+r.warnings.length+')</h4><ul>'+r.warnings.map(function(w){return '<li>'+w+'</li>'}).join('')+'</ul></div>';c.innerHTML=h;sw('ex');toast(r.valid?'ok':'warn','Validation','Score: '+r.completeness_score+'%')}catch(err){toast('err','Error',err.message)}finally{unspin()}}
+
+async function genDocx(){if(!eId){toast('err','Error','No event ID');return}spin('Generating DOCX...');try{var r;try{r=await fetch(F+'/generate-docx',{method:'POST',headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({event_id:eId})})}catch(ne){r=null}if(r&&r.ok){var ct=r.headers.get('Content-Type')||'';if(ct.indexOf('application/json')!==-1){var ej=await r.json();throw new Error(ej.error||ej.message||'Edge error')}var blob=await r.blob();if(blob.size<200)throw new Error('File too small');var cd=r.headers.get('Content-Disposition')||'';var fn='event_report.docx';var m=cd.match(/filename="?([^"]+)"?/);if(m)fn=m[1];dlBlob(blob,fn);toast('ok','Downloaded',fn)}else{if(typeof RotaractApp!=='undefined'&&RotaractApp.DocxGenerator)await RotaractApp.DocxGenerator.generate(eId);else{await ldS('app.js');if(typeof RotaractApp!=='undefined')await RotaractApp.DocxGenerator.generate(eId);else throw new Error('Generator unavailable')}}}catch(err){toast('err','DOCX Failed',err.message)}finally{unspin()}}
+
+function updBadges(){document.getElementById('bPs').textContent=lPs.length;document.getElementById('bI').textContent=ag.inauguration.length;document.getElementById('bS').textContent=ag.event_schedule.length;document.getElementById('bV').textContent=ag.valedictory.length;document.getElementById('bIn').textContent=lIn.length;document.getElementById('bEx').textContent=lEx.length;document.getElementById('bSp').textContent=lSp.length;document.getElementById('bPt').textContent=lPt.length;document.getElementById('bPh').textContent=lPh.length;document.querySelectorAll('.sb-item').forEach(function(el){var b=el.querySelector('.sb-badge');if(b&&parseInt(b.textContent)>0)el.classList.add('has');else if(b)el.classList.remove('has')})}
+function updProg(){var s=0,t=12;if(eData.event_name)s++;if(eData.event_description)s++;if(eData.event_date)s++;if(lPs.length>0)s++;if(ag.inauguration.length>0)s++;if(ag.event_schedule.length>0)s++;if(ag.valedictory.length>0)s++;if(lIn.length>0)s++;if(lEx.length>0)s++;if(lSp.length>0)s++;if(lPt.length>0)s++;if(lPh.length>0)s++;var pct=Math.round(s/t*100);document.getElementById('progPct').textContent=pct+'%';document.getElementById('progBar').style.width=pct+'%'}
+
+function esc(s){if(!s)return'';var m={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};return String(s).replace(/[&<>"']/g,function(c){return m[c]})}
+function fmtN(n){return parseFloat(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function dlBlob(b,fn){var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=fn;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u)},200)}
+function ldS(src){return new Promise(function(res,rej){if(document.querySelector('script[src="'+src+'"]')){res();return}var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('Failed to load '+src))};document.head.appendChild(s)})}
+function toast(type,title,msg,dur){dur=dur||4000;var cls={ok:'t-ok',err:'t-err',warn:'t-w'}[type]||'t-ok';var ico={ok:'fa-check',err:'fa-times',warn:'fa-exclamation'}[type]||'fa-check';var c=document.getElementById('tBox');var t=document.createElement('div');t.className='toast '+cls;t.innerHTML='<div class="t-i"><i class="fas '+ico+'"></i></div><div class="t-t"><strong>'+esc(title)+'</strong><span>'+esc(msg)+'</span></div><button class="t-x" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>';c.appendChild(t);requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.add('show')})});setTimeout(function(){t.classList.remove('show');setTimeout(function(){if(t.parentElement)t.remove()},400)},dur)}
+function spin(t){document.getElementById('spTxt').textContent=t||'Loading...';document.getElementById('spOv').classList.add('on')}
+function unspin(){document.getElementById('spOv').classList.remove('on')}
+</script>
+<script src="app.js"></script>
+</body>
+</html>
